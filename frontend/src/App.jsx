@@ -1,8 +1,16 @@
 import { AssistantRuntimeProvider, useLocalRuntime } from "@assistant-ui/react";
-import { Thread } from "./components/thread.aui";
-import axios from "axios";
 
-// FastAPI chat endpoint.
+import { Thread } from "./components/thread.aui";
+import SideNav from "./components/layout/SideNav";
+import PageHeader from "./components/layout/PageHeader";
+
+import {
+  SidebarProvider,
+  SidebarInset,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+
+// FastAPI chat endpoint
 const API_URL = "http://localhost:8000/chat";
 
 // Extracts all text parts from a message and combines them into one string.
@@ -66,9 +74,38 @@ const App = () => {
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <div dir="rtl" className="h-dvh">
-        <Thread />
-      </div>
+      {/* Sidebar state; CSS vars override default widths (16rem / 3.5rem). */}
+      <SidebarProvider
+        defaultOpen={true}
+        style={{
+          "--sidebar-width": "16rem",
+          "--sidebar-width-icon": "3.5rem",
+        }}
+      >
+        {/* RTL shell: full-height, no outer scroll. */}
+        <div dir="rtl" className="flex h-dvh w-full overflow-hidden bg-white">
+          {/* Sidebar — first in DOM = right side in RTL */}
+          <SideNav />
+
+          {/* Main content — fills remaining width, scrolls internally */}
+          <SidebarInset className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white">
+            {/* Header — centered logo, absolutely positioned toggle */}
+            <div className="relative flex shrink-0 items-center justify-center">
+              <PageHeader />
+
+              {/* Toggle — absolute so it doesn't shift the centered logo */}
+              <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                <SidebarTrigger />
+              </div>
+            </div>
+
+            {/* Chat — min-h-0 allows flex child to shrink so scroll works */}
+            <main className="min-h-0 flex-1 overflow-hidden">
+              <Thread />
+            </main>
+          </SidebarInset>
+        </div>
+      </SidebarProvider>
     </AssistantRuntimeProvider>
   );
 };
