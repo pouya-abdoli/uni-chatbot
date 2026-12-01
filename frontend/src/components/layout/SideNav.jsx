@@ -5,7 +5,6 @@ import {
   Info,
   BookOpen,
   Settings,
-  Zap,
   CalendarDays,
   GitFork,
   Users,
