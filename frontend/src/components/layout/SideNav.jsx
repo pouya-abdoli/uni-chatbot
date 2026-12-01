@@ -78,6 +78,8 @@ const SideNav = () => {
                         text-[15px] font-semibold text-white
                         transition-all duration-200
 
+                        [&>svg]:translate-x-1
+
                         hover:bg-[#0755CE]
                         hover:text-white
 
