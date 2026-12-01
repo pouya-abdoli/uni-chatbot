@@ -1,6 +1,16 @@
 import { useState } from "react";
 
-import { Home, Info, BookOpen, Settings } from "lucide-react";
+import {
+  Home,
+  Info,
+  BookOpen,
+  Settings,
+  Zap,
+  CalendarDays,
+  GitFork,
+  Users,
+  BookOpenText,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -17,10 +27,15 @@ import sketch from "@/assets/gate-sketch.png";
 
 const items = [
   { title: "خانه", icon: Home },
+  { title: "درس‌های ترم جاری", icon: CalendarDays },
+  { title: "بررسی پیش‌نیاز و هم‌نیاز", icon: GitFork },
+  { title: "اطلاعات اساتید", icon: Users },
+  { title: "جزئیات درس", icon: BookOpenText },
   { title: "درباره سامانه", icon: Info },
   { title: "راهنما", icon: BookOpen },
   { title: "تنظیمات", icon: Settings },
 ];
+
 
 const SideNav = () => {
   const [activeItem, setActiveItem] = useState("خانه");
