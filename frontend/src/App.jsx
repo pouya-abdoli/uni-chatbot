@@ -7,7 +7,6 @@ import PageHeader from "./components/layout/PageHeader";
 import {
   SidebarProvider,
   SidebarInset,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 
 // FastAPI chat endpoint
@@ -81,6 +80,7 @@ const App = () => {
           "--sidebar-width": "16rem",
           "--sidebar-width-icon": "3.5rem",
         }}
+        className="bg-white"
       >
         {/* RTL shell: full-height, no outer scroll. */}
         <div dir="rtl" className="flex h-dvh w-full overflow-hidden bg-white">
@@ -92,11 +92,6 @@ const App = () => {
             {/* Header — centered logo, absolutely positioned toggle */}
             <div className="relative flex shrink-0 items-center justify-center">
               <PageHeader />
-
-              {/* Toggle — absolute so it doesn't shift the centered logo */}
-              <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                <SidebarTrigger />
-              </div>
             </div>
 
             {/* Chat — min-h-0 allows flex child to shrink so scroll works */}
