@@ -66,7 +66,7 @@ const ThreadRoot = ({ isEmpty, autoFocus }) => {
         <div
           className={cn(
             "mx-auto flex w-full max-w-(--thread-max-width) flex-1 flex-col px-4 pt-4",
-            isEmpty && "justify-center",
+            isEmpty && "justify-start",
           )}
         >
           <AuiIf condition={isNewChatView}>
@@ -130,9 +130,19 @@ const ThreadScrollToBottom = () => {
 // Greeting shown on an empty chat.
 const ThreadWelcome = () => {
   return (
-    <div className="aui-thread-welcome-root mb-6 flex flex-col px-2">
-      <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-2xl font-medium tracking-tight duration-200">
-        How can I help you today?
+    <div
+      dir="rtl"
+      className="mb-10 flex flex-col items-center gap-3 px-4 text-center"
+    >
+      <h1 className="text-3xl font-bold text-blue-950">سلام!</h1>
+
+      <h2 className="text-2xl font-bold text-blue-950">
+        چطور می‌توانم به شما کمک کنم؟
+      </h2>
+
+      <p className="text-base text-blue-950">
+        پرسش‌های خود را درباره درس، پیش‌نیازها، برنامه درسی و سایر موارد
+        دانشگاهی بپرسید.
       </p>
     </div>
   );
@@ -177,30 +187,31 @@ const ThreadSuggestionItem = () => {
 };
 
 // Text box where the student types the question (text only, no attachments).
+
 const Composer = ({ autoFocus }) => {
   return (
-    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
+    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full">
       <div
+        dir="rtl"
         data-slot="aui_composer-shell"
-        className="border-foreground/10 focus-within:border-foreground/25 flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border bg-(--composer-bg) p-(--composer-padding) transition-[border-color]"
+        className="flex w-full flex-row items-end gap-3 rounded-3xl border border-neutral-300 bg-white p-2.5 transition-colors focus-within:border-blue-400"
       >
         <ComposerPrimitive.Input
-          placeholder="پیام خود را اینجا بنویسید..."
-          className="aui-composer-input caret-primary placeholder:text-muted-foreground/60 max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-base leading-6 outline-none"
+          placeholder="سوال خود را بپرسید..."
+          className="aui-composer-input max-h-36 min-h-[44px] min-w-0 flex-1 resize-none bg-transparent px-2 py-1 text-right text-base leading-6 outline-none placeholder:text-neutral-400"
           rows={1}
           autoFocus={autoFocus}
           enterKeyHint="send"
           aria-label="Message input"
         />
+
         <ComposerAction />
       </div>
     </ComposerPrimitive.Root>
   );
 };
 
-// Send button while idle, stop button while the answer is being generated.
 const ComposerAction = () => {
-  // The stop control only cancels the send while no run it could stop is going.
   const isSending = useAuiState(
     (s) =>
       s.composer.submission !== undefined &&
@@ -208,8 +219,8 @@ const ComposerAction = () => {
   );
 
   return (
-    <div className="aui-composer-action-wrapper relative flex items-center justify-end">
-      <div className="flex items-center gap-1.5">
+    <div className="aui-composer-action-wrapper flex shrink-0 items-end">
+      <div className="flex items-center">
         <AuiIf condition={(s) => !s.composer.canCancel}>
           <ComposerPrimitive.Send
             render={
@@ -219,14 +230,15 @@ const ComposerAction = () => {
                 type="button"
                 variant="default"
                 size="icon"
-                className="aui-composer-send size-7 rounded-full"
+                className="aui-composer-send size-10 rounded-full bg-blue-500 text-white hover:bg-blue-600"
                 aria-label="Send message"
               />
             }
           >
-            <ArrowUpIcon className="aui-composer-send-icon size-4" />
+            <ArrowUpIcon className="size-5" />
           </ComposerPrimitive.Send>
         </AuiIf>
+
         <AuiIf condition={(s) => s.composer.canCancel}>
           <ComposerPrimitive.Cancel
             render={
@@ -234,12 +246,12 @@ const ComposerAction = () => {
                 type="button"
                 variant="default"
                 size="icon"
-                className="aui-composer-cancel size-7 rounded-full"
+                className="aui-composer-cancel size-10 rounded-full"
                 aria-label={isSending ? "Cancel sending" : "Stop generating"}
               />
             }
           >
-            <SquareIcon className="aui-composer-cancel-icon size-3.5 fill-current" />
+            <SquareIcon className="size-4 fill-current" />
           </ComposerPrimitive.Cancel>
         </AuiIf>
       </div>
