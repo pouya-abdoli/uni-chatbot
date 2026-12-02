@@ -3,7 +3,7 @@ import textLogo from "@/assets/university-text-logo.png";
 
 const PageHeader = () => {
   return (
-    <header className="flex items-center justify-center gap-3 py-2">
+    <header className="flex items-center justify-center -mb-2">
       {/* Icon logo: fixed height, width auto to preserve aspect ratio */}
       <img src={logo} alt="Logo Icon" className="h-24 w-auto" />
       
