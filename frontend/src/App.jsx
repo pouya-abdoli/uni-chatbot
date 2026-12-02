@@ -4,10 +4,9 @@ import { Thread } from "./components/thread.aui";
 import SideNav from "./components/layout/SideNav";
 import PageHeader from "./components/layout/PageHeader";
 
-import {
-  SidebarProvider,
-  SidebarInset,
-} from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { RouterProvider } from "react-router";
+import router from "./router";
 
 // FastAPI chat endpoint
 const API_URL = "http://localhost:8000/chat";
@@ -73,34 +72,7 @@ const App = () => {
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      {/* Sidebar state; CSS vars override default widths (16rem / 3.5rem). */}
-      <SidebarProvider
-        defaultOpen={true}
-        style={{
-          "--sidebar-width": "16rem",
-          "--sidebar-width-icon": "3.5rem",
-        }}
-        className="bg-white"
-      >
-        {/* RTL shell: full-height, no outer scroll. */}
-        <div dir="rtl" className="flex h-dvh w-full overflow-hidden bg-white">
-          {/* Sidebar — first in DOM = right side in RTL */}
-          <SideNav />
-
-          {/* Main content — fills remaining width, scrolls internally */}
-          <SidebarInset className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white">
-            {/* Header — centered logo, absolutely positioned toggle */}
-            <div className="relative flex shrink-0 items-center justify-center">
-              <PageHeader />
-            </div>
-
-            {/* Chat — min-h-0 allows flex child to shrink so scroll works */}
-            <main className="min-h-0 flex-1 overflow-hidden">
-              <Thread />
-            </main>
-          </SidebarInset>
-        </div>
-      </SidebarProvider>
+      <RouterProvider router={router} />
     </AssistantRuntimeProvider>
   );
 };

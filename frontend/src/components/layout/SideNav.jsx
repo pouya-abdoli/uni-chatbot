@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router";
 
 import {
   Home,
@@ -25,18 +26,21 @@ import {
 import sketch from "@/assets/gate-sketch.png";
 
 const items = [
-  { title: "خانه", icon: Home },
-  { title: "درس‌های ترم جاری", icon: CalendarDays },
-  { title: "بررسی پیش‌نیاز و هم‌نیاز", icon: GitFork },
-  { title: "اطلاعات اساتید", icon: Users },
-  { title: "جزئیات درس", icon: BookOpenText },
-  { title: "درباره سامانه", icon: Info },
-  { title: "راهنما", icon: BookOpen },
-  { title: "تنظیمات", icon: Settings },
+  { title: "خانه", icon: Home, path: "/" },
+  { title: "چارت تحصیلی", icon: CalendarDays, path: "/curriculum-chart" },
+  { title: "بررسی پیش‌نیاز و هم‌نیاز", icon: GitFork, path: "/prerequisites" },
+  { title: "اطلاعات اساتید", icon: Users, path: "/professors" },
+  { title: "جزئیات درس", icon: BookOpenText, path: "/course-details" },
+  { title: "درباره سامانه", icon: Info, path: "/about" },
+  { title: "راهنما", icon: BookOpen, path: "/help" },
+  { title: "تنظیمات", icon: Settings, path: "/settings" },
 ];
 
 const SideNav = () => {
-  const [activeItem, setActiveItem] = useState("خانه");
+  const [activeItem, setActiveItem] = useState(null);
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <Sidebar
@@ -84,12 +88,15 @@ const SideNav = () => {
               {items.map((item) => {
                 // Capitalized so JSX treats it as a component (<Icon />), not a tag.
                 const Icon = item.icon;
-                const isActive = activeItem === item.title;
+                const isActive = location.pathname === item.path;
 
                 return (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
-                      onClick={() => setActiveItem(item.title)}
+                      onClick={() => {
+                        setActiveItem(item.title);
+                        navigate(item.path);
+                      }}
                       isActive={isActive}
                       tooltip={item.title}
                       className="
