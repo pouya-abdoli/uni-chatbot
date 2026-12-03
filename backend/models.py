@@ -23,6 +23,7 @@ class Course(Base):
     id = Column(Integer, primary_key=True)
     code = Column(String, unique=True, nullable=False)
     title = Column(String, nullable=False)
+    type = Column(String, nullable=False)
     credits = Column(Integer, nullable=False)
     semester = Column(Integer, nullable=False)
     description = Column(String)

@@ -41,6 +41,7 @@ for course_row in read("courses").itertuples():
     course = Course(
         code=course_row.code,
         title=course_row.title,
+        type=course_row.type,
         credits=int(course_row.credits),
         semester=int(course_row.semester),
         description=course_row.description,
