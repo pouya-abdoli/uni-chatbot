@@ -11,6 +11,7 @@ import {
   Layers,
   Link2,
   BookOpen,
+  LayoutGrid
 } from "lucide-react";
 
 import {
@@ -189,7 +190,7 @@ const CurriculumChart = () => {
           {/* Page Heading */}
           <div>
             <div className="flex items-center gap-4">
-              <CalendarDays size={46} className="text-blue-600" />
+              <LayoutGrid size={46} className="text-blue-600" />
               <h1 className="text-3xl font-black text-blue-950">چارت تحصیلی</h1>
             </div>
 
@@ -209,41 +210,41 @@ const CurriculumChart = () => {
             </div>
 
             {/* Semester Selector */}
-            <div className="flex h-11 items-center gap-2 rounded-full border border-blue-200 bg-white px-4 shadow-sm">
-              <CalendarDays size={21} className="text-blue-600" />
+            <Select
+              dir="rtl"
+              value={String(semester)}
+              onValueChange={(value) => setSemester(Number(value))}
+            >
+              <SelectTrigger className=" data-[size=default]:h-11 w-[120px] rounded-full border border-blue-200 bg-white px-3 text-blue-950 shadow-sm focus:ring-0">
+                <span className="flex items-center gap-2">
+                  <CalendarDays size={21} className="text-blue-600" />
 
-              <span className="font-bold text-blue-950">ترم</span>
+                  <span className="font-semibold text-[18px]">ترم</span>
+                  <span className="font-semibold text-[18px]">
+                    {toPersianDigits(semester)}
+                  </span>
+                </span>
+              </SelectTrigger>
 
-              <Select
+              <SelectContent
                 dir="rtl"
-                value={String(semester)}
-                onValueChange={(value) => setSemester(Number(value))}
+                side="bottom"
+                sideOffset={6}
+                align="end"
+                alignItemWithTrigger={false}
+                className="max-h-[260px] min-w-[120px] rounded-xl border-blue-100 p-1 shadow-lg"
               >
-                <SelectTrigger className="h-9 w-[65px] border-0 bg-transparent px-1 text-[18px] font-extrabold text-blue-950 shadow-none focus:ring-0 focus:ring-offset-0">
-                  <SelectValue>{toPersianDigits(semester)}</SelectValue>
-                </SelectTrigger>
-
-                <SelectContent
-                  dir="rtl"
-                  position="popper"
-                  side="bottom"
-                  sideOffset={6}
-                  align="end"
-                  avoidCollisions={false}
-                  className="max-h-[260px] min-w-[120px] rounded-xl border-blue-100 p-1 shadow-lg"
-                >
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
-                    <SelectItem
-                      key={s}
-                      value={String(s)}
-                      className="h-7 cursor-pointer px-3 py-0 text-sm font-semibold"
-                    >
-                      ترم {toPersianDigits(s)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+                  <SelectItem
+                    key={s}
+                    value={String(s)}
+                    className="h-7 cursor-pointer px-3 py-0 text-sm font-semibold"
+                  >
+                    ترم {toPersianDigits(s)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </section>
 
