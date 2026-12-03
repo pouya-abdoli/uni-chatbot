@@ -151,6 +151,65 @@ def list_courses(semester: int | None = None, min_credits: int | None = None):
     )
 
 
+def curriculum_courses(semester: int):
+    """Retrieve courses with their prerequisites and corequisites."""
+
+    rows = run(
+        """
+        SELECT
+            c.id AS course_id,
+            c.code,
+            c.title,
+            c.type AS type,
+            c.credits,
+            c.semester,
+            c.description,
+            r.type AS requirement_type,
+            related.title AS related_title
+
+        FROM courses c
+
+        LEFT JOIN course_requirements r
+            ON r.course_id = c.id
+
+        LEFT JOIN courses related
+            ON related.id = r.related_course_id
+
+        WHERE c.semester = :semester
+
+        ORDER BY c.id, r.id
+        """,
+        semester=semester,
+    )
+
+    courses = {}
+
+    for row in rows:
+        course_id = row["course_id"]
+
+        if course_id not in courses:
+            courses[course_id] = {
+                "code": row["code"],
+                "title": row["title"],
+                "credits": row["credits"],
+                "type": row["type"],
+                "semester": row["semester"],
+                "description": row["description"],
+                "prerequisites": [],
+                "corequisites": [],
+            }
+
+        if row["requirement_type"] == "prereq":
+            if row["related_title"] not in courses[course_id]["prerequisites"]:
+                courses[course_id]["prerequisites"].append(row["related_title"])
+
+        elif row["requirement_type"] == "coreq":
+            if row["related_title"] not in courses[course_id]["corequisites"]:
+                courses[course_id]["corequisites"].append(row["related_title"])
+
+    return list(courses.values())
+
+
 def count_courses(semester: int):
     """How many courses are in a semester."""
     return run("SELECT COUNT(*) AS count FROM courses WHERE semester = :s", s=semester)[

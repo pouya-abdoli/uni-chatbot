@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from fastapi.responses import StreamingResponse
 
 from agent import ask
+from queries import curriculum_courses
 
 app = FastAPI()
 
@@ -32,3 +33,8 @@ def chat(req: ChatRequest):
         ask(req.message, req.history),
         media_type="text/plain; charset=utf-8",
     )
+
+
+@app.get("/courses")
+def get_courses(semester: int):
+    return curriculum_courses(semester)

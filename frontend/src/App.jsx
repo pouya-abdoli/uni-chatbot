@@ -1,15 +1,10 @@
 import { AssistantRuntimeProvider, useLocalRuntime } from "@assistant-ui/react";
-
-import { Thread } from "./components/thread.aui";
-import SideNav from "./components/layout/SideNav";
-import PageHeader from "./components/layout/PageHeader";
-
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { RouterProvider } from "react-router";
 import router from "./router";
+import { API_BASE_URL } from "./services/api";
 
 // FastAPI chat endpoint
-const API_URL = "http://localhost:8000/chat";
+const API_URL = `${API_BASE_URL}/chat`;
 
 // Extracts all text parts from a message and combines them into one string.
 const getMessageText = (message) =>

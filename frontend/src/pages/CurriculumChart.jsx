@@ -1,4 +1,6 @@
-// Icons used throughout the curriculum page
+import { useState, useEffect } from "react";
+import { fetchCourses } from "@/services/api";
+
 import {
   CalendarDays,
   GraduationCap,
@@ -8,73 +10,10 @@ import {
   Lightbulb,
   Layers,
   Link2,
-  Cpu,
-  Database,
-  Atom,
-  FlaskConical,
-  CircuitBoard,
-  Monitor,
+  BookOpen,
 } from "lucide-react";
 
-// Sample course data displayed in the curriculum cards
-const courses = [
-  {
-    title: "ساختمان‌های داده",
-    units: 3,
-    category: "اصلی",
-    prerequisites: ["ریاضیات گسسته", "برنامه‌سازی پیشرفته"],
-    corequisites: [],
-    icon: Database,
-    color: "blue",
-  },
-  {
-    title: "معماری کامپیوتر",
-    units: 3,
-    category: "اصلی",
-    prerequisites: ["مدارهای منطقی"],
-    corequisites: [],
-    icon: Cpu,
-    color: "blue",
-  },
-  {
-    title: "آزمایشگاه مدارهای منطقی و معماری کامپیوتر",
-    units: 1,
-    category: "اصلی",
-    prerequisites: ["مدارهای منطقی"],
-    corequisites: ["معماری کامپیوتر"],
-    icon: FlaskConical,
-    color: "blue",
-  },
-  {
-    title: "فیزیک ۲",
-    units: 2,
-    category: "پایه",
-    prerequisites: ["ریاضی عمومی ۱"],
-    corequisites: [],
-    icon: Atom,
-    color: "green",
-  },
-  {
-    title: "تحلیل و طراحی سیستم‌ها",
-    units: 3,
-    category: "تخصصی",
-    prerequisites: ["برنامه‌سازی پیشرفته"],
-    corequisites: [],
-    icon: Monitor,
-    color: "purple",
-  },
-  {
-    title: "مدارهای الکتریکی",
-    units: 3,
-    category: "اصلی",
-    prerequisites: ["معادلات دیفرانسیل"],
-    corequisites: [],
-    icon: CircuitBoard,
-    color: "blue",
-  },
-];
-
-// Tailwind styles associated with each course category
+// Tailwind styles associated with each course type
 const colorStyles = {
   blue: {
     icon: "bg-blue-100 text-blue-600",
@@ -88,13 +27,28 @@ const colorStyles = {
     icon: "bg-purple-100 text-purple-700",
     badge: "bg-purple-100 text-purple-700",
   },
+  amber: {
+    icon: "bg-amber-100 text-amber-600",
+    badge: "bg-amber-100 text-amber-700",
+  },
+};
+
+// Assign colors based on course type
+const typeColors = {
+  اصلی: "blue",
+  پایه: "green",
+  تخصصی: "purple",
+  اختیاری: "amber",
 };
 
 // Reusable card component for displaying course information
 const CourseCard = ({ course }) => {
-  // Get the course icon and corresponding color styles
-  const Icon = course.icon;
-  const styles = colorStyles[course.color];
+  // Use a default icon for all courses for now
+  const Icon = BookOpen;
+
+  // Get the corresponding course type styles
+  const color = typeColors[course.type] || "blue";
+  const styles = colorStyles[color];
 
   return (
     <div
@@ -103,18 +57,18 @@ const CourseCard = ({ course }) => {
     >
       {/* Course Header */}
       <div className="flex items-center justify-between gap-4">
-        {/* Course Icon, Category and Title */}
+        {/* Course Icon, Type and Title */}
         <div className="flex min-w-0 items-center gap-4">
           <div className={`shrink-0 rounded-[18px] p-3 ${styles.icon}`}>
             <Icon size={38} strokeWidth={1.8} />
           </div>
 
           <div className="flex min-w-0 flex-col items-start">
-            {/* Course Category */}
+            {/* Course Type */}
             <span
               className={`rounded-full px-4 py-1.5 text-sm font-bold ${styles.badge}`}
             >
-              {course.category}
+              {course.type}
             </span>
 
             {/* Course Name */}
@@ -127,7 +81,7 @@ const CourseCard = ({ course }) => {
         {/* Course Credit Units */}
         <div className="flex shrink-0 items-center gap-2 font-bold text-blue-950">
           <Layers size={24} className="text-blue-600" />
-          <span>{course.units} واحد</span>
+          <span>{course.credits} واحد</span>
         </div>
       </div>
 
@@ -173,6 +127,44 @@ const CourseCard = ({ course }) => {
 
 // Main curriculum chart page component
 const CurriculumChart = () => {
+  // Store courses retrieved from the backend
+  const [courses, setCourses] = useState([]);
+
+  // Store the selected semester
+  const [semester, setSemester] = useState(3);
+
+  // Handle loading and error states
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Fetch courses whenever the selected semester changes
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadCourses = async () => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const data = await fetchCourses(semester, controller.signal);
+        setCourses(data);
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadCourses();
+
+    // Cancel the request when the semester changes or component unmounts
+    return () => controller.abort();
+  }, [semester]);
+
   return (
     <div
       dir="rtl"
@@ -180,7 +172,7 @@ const CurriculumChart = () => {
     >
       {/* Main Page Content */}
       <main className="mx-auto w-full max-w-[1500px] flex-1 px-6 py-6 lg:px-10">
-        {/* Page Title, Description and Semester Selectors */}
+        {/* Page Title and Selectors */}
         <section className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           {/* Page Heading */}
           <div>
@@ -204,10 +196,22 @@ const CurriculumChart = () => {
               <ChevronDown size={18} />
             </div>
 
-            {/* Current Semester */}
+            {/* Semester Selector */}
             <div className="flex h-11 items-center gap-3 rounded-full border border-blue-200 bg-white px-5 shadow-sm">
               <CalendarDays size={21} className="text-blue-600" />
-              <span className="font-extrabold">ترم سوم</span>
+
+              <select
+                value={semester}
+                onChange={(e) => setSemester(Number(e.target.value))}
+                className="appearance-none bg-transparent font-extrabold outline-none cursor-pointer"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+                  <option key={s} value={s}>
+                    ترم {s}
+                  </option>
+                ))}
+              </select>
+
               <ChevronDown size={18} />
             </div>
           </div>
@@ -215,7 +219,7 @@ const CurriculumChart = () => {
 
         {/* Prerequisite Information Banner */}
         <section className="mt-7 flex flex-col-reverse items-center justify-between gap-3 rounded-[22px] border border-blue-200 bg-gradient-to-l from-blue-50 via-blue-100/70 to-blue-50 px-6 py-3 md:flex-row-reverse">
-          {/* Button for Checking Course Prerequisites */}
+          {/* Prerequisite Checking Button */}
           <button className="flex shrink-0 items-center gap-2 rounded-[14px] bg-blue-600 px-4 py-2.5 font-bold text-white shadow-md transition hover:bg-blue-700">
             <Search size={20} />
             بررسی پیش‌نیازها
@@ -231,11 +235,31 @@ const CurriculumChart = () => {
           </div>
         </section>
 
-        {/* Responsive Grid of Course Cards */}
+        {/* Course Cards */}
         <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {courses.map((course) => (
-            <CourseCard key={course.title} course={course} />
-          ))}
+          {loading && (
+            <p className="col-span-full py-10 text-center text-blue-600">
+              در حال دریافت اطلاعات...
+            </p>
+          )}
+
+          {error && (
+            <p className="col-span-full py-10 text-center text-red-600">
+              خطا در دریافت اطلاعات: {error}
+            </p>
+          )}
+
+          {!loading && !error && courses.length === 0 && (
+            <p className="col-span-full py-10 text-center text-blue-900">
+              درسی برای این ترم یافت نشد.
+            </p>
+          )}
+
+          {!loading &&
+            !error &&
+            courses.map((course) => (
+              <CourseCard key={course.code} course={course} />
+            ))}
         </section>
       </main>
     </div>
