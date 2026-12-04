@@ -26,12 +26,12 @@ import {
   IconFolderCode,
   IconBriefcase2,
   IconSum,
+  IconChartBar,
 } from "@tabler/icons-react";
 
 import {
   Activity,
   Atom,
-  BarChart3,
   Binary,
   Code,
   Cpu,
@@ -79,7 +79,7 @@ export const courseIcons = {
 
   // Fourth semester
   4628169362: IconBrandWindows,
-  4628107851: BarChart3,
+  4628107851: IconChartBar,
   4628137064: IconBinaryTree2,
   4628153620: Binary,
   4628129896: IconSum,
