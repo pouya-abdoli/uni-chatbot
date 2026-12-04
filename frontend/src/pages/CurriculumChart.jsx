@@ -1,142 +1,12 @@
 import { useState, useEffect } from "react";
 import { fetchCourses } from "@/services/api";
 
-import {
-  CalendarDays,
-  GraduationCap,
-  ChevronDown,
-  ChevronLeft,
-  Search,
-  Lightbulb,
-  Layers,
-  Link2,
-  BookOpen,
-  LayoutGrid
-} from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-// Tailwind styles associated with each course type
-const colorStyles = {
-  blue: {
-    icon: "bg-blue-100 text-blue-600",
-    badge: "bg-blue-100 text-blue-700",
-  },
-  green: {
-    icon: "bg-emerald-100 text-emerald-600",
-    badge: "bg-emerald-100 text-emerald-700",
-  },
-  purple: {
-    icon: "bg-purple-100 text-purple-700",
-    badge: "bg-purple-100 text-purple-700",
-  },
-  amber: {
-    icon: "bg-amber-100 text-amber-600",
-    badge: "bg-amber-100 text-amber-700",
-  },
-};
-
-// Assign colors based on course type
-const typeColors = {
-  اصلی: "blue",
-  پایه: "green",
-  تخصصی: "purple",
-  اختیاری: "amber",
-};
-
-// Reusable card component for displaying course information
-const CourseCard = ({ course }) => {
-  // Use a default icon for all courses for now
-  const Icon = BookOpen;
-
-  // Get the corresponding course type styles
-  const color = typeColors[course.type] || "blue";
-  const styles = colorStyles[color];
-
-  return (
-    <div
-      dir="rtl"
-      className="rounded-[22px] border border-blue-100 bg-white/80 p-5 shadow-[0_5px_12px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-    >
-      {/* Course Header */}
-      <div className="flex items-center justify-between gap-4">
-        {/* Course Icon, Type and Title */}
-        <div className="flex min-w-0 items-center gap-4">
-          <div className={`shrink-0 rounded-[18px] p-3 ${styles.icon}`}>
-            <Icon size={38} strokeWidth={1.8} />
-          </div>
-
-          <div className="flex min-w-0 flex-col items-start">
-            {/* Course Type */}
-            <span
-              className={`rounded-full px-4 py-1.5 text-sm font-bold ${styles.badge}`}
-            >
-              {course.type}
-            </span>
-
-            {/* Course Name */}
-            <h3 className="mt-2 text-lg font-extrabold leading-7 text-blue-950">
-              {course.title}
-            </h3>
-          </div>
-        </div>
-
-        {/* Course Credit Units */}
-        <div className="flex shrink-0 items-center gap-2 font-bold text-blue-950">
-          <Layers size={24} className="text-blue-600" />
-          <span>{course.credits} واحد</span>
-        </div>
-      </div>
-
-      {/* Course Details */}
-      <div className="mt-5 flex items-end justify-between gap-3">
-        {/* Prerequisite and Corequisite Information */}
-        <div className="flex min-w-0 flex-col gap-2 text-sm text-blue-950">
-          {course.prerequisites?.length > 0 && (
-            <div className="flex items-start gap-2">
-              <Link2
-                size={17}
-                className="mt-0.5 shrink-0 text-blue-600 rotate-[-35deg]"
-              />
-
-              <span>
-                <span className="font-bold text-blue-700">پیش‌نیاز: </span>
-                {course.prerequisites.join("، ")}
-              </span>
-            </div>
-          )}
-
-          {course.corequisites?.length > 0 && (
-            <div className="flex items-start gap-2">
-              <Link2 size={17} className="mt-0.5 shrink-0 text-emerald-600" />
-
-              <span>
-                <span className="font-bold text-emerald-700">هم‌نیاز: </span>
-                {course.corequisites.join("، ")}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Course Details Button */}
-        <button className="flex shrink-0 items-center gap-1 text-sm font-bold text-blue-600 transition hover:text-blue-800">
-          جزئیات درس
-          <ChevronLeft size={18} />
-        </button>
-      </div>
-    </div>
-  );
-};
-
-// Convert English numbers to Persian numbers
-const toPersianDigits = (number) =>
-  String(number).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+import CourseGrid from "@/components/curriculum/CourseGrid";
+import SemesterSelector from "@/components/curriculum/SemesterSelector";
+import EntryYearSelector from "@/components/curriculum/EntryYearSelector";
+import PrerequisiteBanner from "@/components/curriculum/PrerequisiteBanner";
 
 // Main curriculum chart page component
 const CurriculumChart = () => {
@@ -144,7 +14,7 @@ const CurriculumChart = () => {
   const [courses, setCourses] = useState([]);
 
   // Store the selected semester
-  const [semester, setSemester] = useState(3);
+  const [semester, setSemester] = useState(1);
 
   // Handle loading and error states
   const [loading, setLoading] = useState(true);
@@ -191,6 +61,7 @@ const CurriculumChart = () => {
           <div>
             <div className="flex items-center gap-4">
               <LayoutGrid size={46} className="text-blue-600" />
+
               <h1 className="text-3xl font-black text-blue-950">چارت تحصیلی</h1>
             </div>
 
@@ -201,97 +72,20 @@ const CurriculumChart = () => {
 
           {/* Entry Year and Semester Selectors */}
           <div className="flex flex-wrap items-center gap-4">
-            {/* Student Entry Year */}
-            <div className="flex h-11 items-center gap-3 rounded-full border border-blue-200 bg-white px-5 shadow-sm">
-              <GraduationCap size={21} className="text-blue-600" />
-              <span className="font-bold">ورودی</span>
-              <span className="font-extrabold">۱۴۰۲</span>
-              <ChevronDown size={18} />
-            </div>
+            <EntryYearSelector />
 
-            {/* Semester Selector */}
-            <Select
-              dir="rtl"
-              value={String(semester)}
-              onValueChange={(value) => setSemester(Number(value))}
-            >
-              <SelectTrigger className=" data-[size=default]:h-11 w-[120px] rounded-full border border-blue-200 bg-white px-3 text-blue-950 shadow-sm focus:ring-0">
-                <span className="flex items-center gap-2">
-                  <CalendarDays size={21} className="text-blue-600" />
-
-                  <span className="font-semibold text-[18px]">ترم</span>
-                  <span className="font-semibold text-[18px]">
-                    {toPersianDigits(semester)}
-                  </span>
-                </span>
-              </SelectTrigger>
-
-              <SelectContent
-                dir="rtl"
-                side="bottom"
-                sideOffset={6}
-                align="end"
-                alignItemWithTrigger={false}
-                className="max-h-[260px] min-w-[120px] rounded-xl border-blue-100 p-1 shadow-lg"
-              >
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
-                  <SelectItem
-                    key={s}
-                    value={String(s)}
-                    className="h-7 cursor-pointer px-3 py-0 text-sm font-semibold"
-                  >
-                    ترم {toPersianDigits(s)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SemesterSelector
+              semester={semester}
+              onSemesterChange={setSemester}
+            />
           </div>
         </section>
 
         {/* Prerequisite Information Banner */}
-        <section className="mt-7 flex flex-col-reverse items-center justify-between gap-3 rounded-[22px] border border-blue-200 bg-gradient-to-l from-blue-50 via-blue-100/70 to-blue-50 px-6 py-3 md:flex-row-reverse">
-          {/* Prerequisite Checking Button */}
-          <button className="flex shrink-0 items-center gap-2 rounded-[14px] bg-blue-600 px-4 py-2.5 font-bold text-white shadow-md transition hover:bg-blue-700">
-            <Search size={20} />
-            بررسی پیش‌نیازها
-          </button>
-
-          {/* Prerequisite Reminder */}
-          <div className="flex items-center gap-4">
-            <Lightbulb size={48} className="shrink-0 text-blue-600" />
-
-            <p className="text-sm font-medium leading-7 text-blue-950">
-              قبل از انتخاب واحد، حتماً پیش‌نیازهای دروس را بررسی کنید.
-            </p>
-          </div>
-        </section>
+        <PrerequisiteBanner />
 
         {/* Course Cards */}
-        <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {loading && (
-            <p className="col-span-full py-10 text-center text-blue-600">
-              در حال دریافت اطلاعات...
-            </p>
-          )}
-
-          {error && (
-            <p className="col-span-full py-10 text-center text-red-600">
-              خطا در دریافت اطلاعات: {error}
-            </p>
-          )}
-
-          {!loading && !error && courses.length === 0 && (
-            <p className="col-span-full py-10 text-center text-blue-900">
-              درسی برای این ترم یافت نشد.
-            </p>
-          )}
-
-          {!loading &&
-            !error &&
-            courses.map((course) => (
-              <CourseCard key={course.code} course={course} />
-            ))}
-        </section>
+        <CourseGrid courses={courses} loading={loading} error={error} />
       </main>
     </div>
   );
