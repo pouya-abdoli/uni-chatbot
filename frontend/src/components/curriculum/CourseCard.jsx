@@ -1,4 +1,5 @@
 import { ChevronLeft, Layers, Link2, BookOpen } from "lucide-react";
+import { courseIcons } from "@/constants/courseIcons";
 
 // Tailwind styles associated with each course type
 const colorStyles = {
@@ -28,9 +29,12 @@ const typeColors = {
   اختیاری: "amber",
 };
 
+// Reusable card component for displaying course information
 const CourseCard = ({ course }) => {
-  const Icon = BookOpen;
+  // Get the course-specific icon, or use BookOpen as fallback
+  const Icon = courseIcons[course.code] || BookOpen;
 
+  // Get the corresponding course type styles
   const color = typeColors[course.type] || "blue";
   const styles = colorStyles[color];
 
@@ -42,10 +46,12 @@ const CourseCard = ({ course }) => {
       {/* Course Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
+          {/* Course Icon */}
           <div className={`shrink-0 rounded-[18px] p-3 ${styles.icon}`}>
             <Icon size={38} strokeWidth={1.8} />
           </div>
 
+          {/* Course Type and Title */}
           <div className="flex min-w-0 flex-col items-start">
             <span
               className={`rounded-full px-4 py-1.5 text-sm font-bold ${styles.badge}`}
