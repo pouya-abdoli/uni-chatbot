@@ -41,25 +41,25 @@ const CourseCard = ({ course }) => {
   return (
     <div
       dir="rtl"
-      className="rounded-[22px] border border-blue-100 bg-white/80 p-5 shadow-[0_5px_12px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+      className="rounded-[22px] border border-blue-100 bg-white/80 px-5 py-4 shadow-[0_5px_12px_rgba(37,99,235,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
     >
       {/* Course Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           {/* Course Icon */}
           <div className={`shrink-0 rounded-[18px] p-3 ${styles.icon}`}>
-            <Icon size={38} strokeWidth={1.8} />
+            <Icon size={33} strokeWidth={1.8} />
           </div>
 
           {/* Course Type and Title */}
           <div className="flex min-w-0 flex-col items-start">
             <span
-              className={`rounded-full px-4 py-1.5 text-sm font-bold ${styles.badge}`}
+              className={`rounded-full px-2 py-1 text-sm font-bold ${styles.badge}`}
             >
               {course.type}
             </span>
 
-            <h3 className="mt-2 text-lg font-extrabold leading-7 text-blue-950">
+            <h3 className="mt-2 text-[17px] font-extrabold leading-7 text-blue-950">
               {course.title}
             </h3>
           </div>
@@ -67,13 +67,13 @@ const CourseCard = ({ course }) => {
 
         {/* Course Credits */}
         <div className="flex shrink-0 items-center gap-2 font-bold text-blue-950">
-          <Layers size={24} className="text-blue-600" />
+          <Layers size={20} className="text-blue-600" />
           <span>{course.credits} واحد</span>
         </div>
       </div>
 
       {/* Course Requirements */}
-      <div className="mt-5 flex items-end justify-between gap-3">
+      <div className="mt-4 flex items-end justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-2 text-sm text-blue-950">
           {course.prerequisites?.length > 0 && (
             <div className="flex items-start gap-2">
