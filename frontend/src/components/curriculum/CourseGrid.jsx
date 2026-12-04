@@ -4,7 +4,7 @@ import CourseCard from "./CourseCard";
 
 const CourseGrid = ({ courses, loading, error }) => {
   return (
-    <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+    <section className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
       {loading && (
         <p className="col-span-full py-10 text-center text-blue-600">
           در حال دریافت اطلاعات...
