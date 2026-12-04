@@ -17,6 +17,7 @@
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/vazirmatn": "^5.3.0",
+    "@tabler/icons-react": "^3.55.0",
     "@tailwindcss/vite": "^4.3.5",
     "ai": "^7.0.176",
     "axios": "^1.21.1",
