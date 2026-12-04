@@ -1,3 +1,5 @@
+// TODO add lg:grid-cols-3 for large screens
+
 import CourseCard from "./CourseCard";
 
 const CourseGrid = ({ courses, loading, error }) => {

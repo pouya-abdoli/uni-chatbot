@@ -1,3 +1,5 @@
+// TODO: shrink fonts and icons when the grid becomes 3 columns on large screens
+
 import { ChevronLeft, Layers, Link2, BookOpen } from "lucide-react";
 import { courseIcons } from "@/constants/courseIcons";
 
