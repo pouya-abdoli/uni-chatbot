@@ -5,6 +5,8 @@ from fastapi.responses import StreamingResponse
 
 from agent import ask
 from queries import curriculum_courses
+from course_graph import get_course_graph
+
 
 app = FastAPI()
 
@@ -38,3 +40,9 @@ def chat(req: ChatRequest):
 @app.get("/courses")
 def get_courses(semester: int):
     return curriculum_courses(semester)
+
+
+@app.get("/course-graph")
+def get_course_graph_data():
+    """Return all course nodes and their prerequisite/co-requisite relationships."""
+    return get_course_graph()
