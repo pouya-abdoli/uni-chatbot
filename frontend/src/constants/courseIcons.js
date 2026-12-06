@@ -27,10 +27,10 @@ import {
   IconBriefcase2,
   IconSum,
   IconChartBar,
+  IconWaveSine ,
 } from "@tabler/icons-react";
 
 import {
-  Activity,
   Atom,
   Binary,
   Code,
@@ -91,7 +91,7 @@ export const courseIcons = {
   4628130341: Cpu,
   4628164737: IconBug,
   4628155511: IconBrainAi,
-  4628135313: Activity,
+  4628135313: IconWaveSine ,
   4628130407: Languages,
 
   // Sixth semester
