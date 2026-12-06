@@ -46,9 +46,14 @@ const CourseGraph = ({ graphData, selectedCourseCode, onSelectCourse }) => {
     for (const link of graphData.links) {
       const source = getId(link.source);
       const target = getId(link.target);
-      if (source !== String(selectedCourseCode) && target !== String(selectedCourseCode)) continue;
+      if (
+        source !== String(selectedCourseCode) &&
+        target !== String(selectedCourseCode)
+      )
+        continue;
 
-      const relatedCode = source === String(selectedCourseCode) ? target : source;
+      const relatedCode =
+        source === String(selectedCourseCode) ? target : source;
       if (!relationTypes.has(relatedCode) || link.type === "coreq") {
         relationTypes.set(relatedCode, link.type);
       }
@@ -89,7 +94,9 @@ const CourseGraph = ({ graphData, selectedCourseCode, onSelectCourse }) => {
     if (!node || !graphRef.current) return;
 
     const hasPosition =
-      Number.isFinite(node.x) && Number.isFinite(node.y) && Number.isFinite(node.z);
+      Number.isFinite(node.x) &&
+      Number.isFinite(node.y) &&
+      Number.isFinite(node.z);
 
     if (!hasPosition) {
       pendingFocusRef.current = String(node.id);
@@ -179,18 +186,20 @@ const CourseGraph = ({ graphData, selectedCourseCode, onSelectCourse }) => {
       `}</style>
       <div
         ref={containerRef}
-        className="graph-canvas relative h-[700px] min-h-[620px] w-full bg-[radial-gradient(ellipse_at_50%_45%,#f8faff_0%,#ffffff_70%)]"
+        className="graph-canvas relative h-[700px] min-h-[620px] w-full bg-[#030712]"
       >
         <ForceGraph3D
           ref={graphRef}
           graphData={graphData}
           width={dimensions.width}
           height={dimensions.height}
-          backgroundColor="#ffffff"
+          backgroundColor="#030712"
           showNavInfo={false}
           nodeId="id"
           nodeLabel={(node) => `${node.title} · ${node.code}`}
-          nodeVal={(node) => (String(node.id) === String(selectedCourseCode) ? 5 : 2.5)}
+          nodeVal={(node) =>
+            String(node.id) === String(selectedCourseCode) ? 5 : 2.5
+          }
           nodeThreeObject={createNodeObject}
           linkColor={linkColor}
           linkOpacity={0.9}
