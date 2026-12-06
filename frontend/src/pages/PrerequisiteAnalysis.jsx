@@ -139,7 +139,7 @@ const PrerequisiteAnalysis = () => {
         )}
 
         {!loading && !error && graphData.nodes.length > 0 && (
-          <section className="grid min-h-[700px] flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
+          <section className="grid min-h-[200px] flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
             {/* In RTL grid, the first column is on the right: course details. */}
             <CourseDetails
               course={selectedCourse}
