@@ -10,3 +10,9 @@ export const fetchCourses = async (semester, signal) => {
   });
   return data;
 };
+
+// Fetch all courses and their prerequisite/co-requisite links for the graph.
+export const fetchCourseGraph = async (signal) => {
+  const { data } = await axios.get(`${API_BASE_URL}/course-graph`, { signal });
+  return data;
+};
