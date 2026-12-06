@@ -30,7 +30,9 @@ const PrerequisiteAnalysis = () => {
 
         setGraphData({ nodes, links });
         if (nodes.length) {
-          setSelectedCourseCode((current) => current || String(nodes[0].code ?? nodes[0].id));
+          setSelectedCourseCode(
+            (current) => current || String(nodes[0].code ?? nodes[0].id),
+          );
         }
       } catch (requestError) {
         if (!controller.signal.aborted) setError(requestError.message);
@@ -44,7 +46,13 @@ const PrerequisiteAnalysis = () => {
   }, []);
 
   const coursesByCode = useMemo(
-    () => new Map(graphData.nodes.map((course) => [String(course.code ?? course.id), course])),
+    () =>
+      new Map(
+        graphData.nodes.map((course) => [
+          String(course.code ?? course.id),
+          course,
+        ]),
+      ),
     [graphData.nodes],
   );
 
@@ -66,15 +74,22 @@ const PrerequisiteAnalysis = () => {
       // Co-requisites are mutual, so either edge direction is accepted.
       if (
         link.type === "coreq" &&
-        (source === String(selectedCourseCode) || target === String(selectedCourseCode))
+        (source === String(selectedCourseCode) ||
+          target === String(selectedCourseCode))
       ) {
-        corequisiteCodes.add(source === String(selectedCourseCode) ? target : source);
+        corequisiteCodes.add(
+          source === String(selectedCourseCode) ? target : source,
+        );
       }
     }
 
     return {
-      prerequisites: [...prerequisiteCodes].map((code) => coursesByCode.get(code)).filter(Boolean),
-      corequisites: [...corequisiteCodes].map((code) => coursesByCode.get(code)).filter(Boolean),
+      prerequisites: [...prerequisiteCodes]
+        .map((code) => coursesByCode.get(code))
+        .filter(Boolean),
+      corequisites: [...corequisiteCodes]
+        .map((code) => coursesByCode.get(code))
+        .filter(Boolean),
     };
   }, [coursesByCode, graphData.links, selectedCourseCode]);
 
@@ -102,12 +117,6 @@ const PrerequisiteAnalysis = () => {
 
           {!loading && !error && (
             <div className="flex items-center gap-3">
-              <div className="hidden items-center gap-2 rounded-xl border border-blue-100 bg-white/75 px-3 py-2 text-xs font-semibold text-[#65779b] xl:flex">
-                <Network size={16} className="text-blue-600" />
-                {graphData.nodes.length} درس
-                <span className="text-blue-200">|</span>
-                {graphData.links.length} ارتباط
-              </div>
               <CourseGraphControls
                 courses={graphData.nodes}
                 selectedCourseCode={selectedCourseCode}
