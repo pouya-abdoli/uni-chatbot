@@ -23,8 +23,8 @@ export default function CourseGraphControls({
     setIsOpen(false);
   };
   return (
-    <div className="relative z-30 w-full sm:max-w-[480px]">
-      <div className="flex h-[54px] items-center gap-3 rounded-2xl border border-[#e3e9f8] bg-white/90 px-4 shadow-sm focus-within:border-blue-300">
+    <div className="relative z-30 w-full sm:w-[350px] sm:flex-none">
+      <div className="flex h-11 items-center gap-3 rounded-2xl border border-[#e3e9f8] bg-white/90 px-4 shadow-sm focus-within:border-blue-300">
         <Search size={22} className="shrink-0 text-[#243b72]" />
         <input
           dir="rtl"
