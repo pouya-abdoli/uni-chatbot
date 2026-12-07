@@ -119,7 +119,7 @@ export default function CourseDetails({
         title="پیش‌نیازها"
         courses={prerequisites}
         tone="prereq"
-        emptyText="این درس پیش‌نیاز ثبت‌شده‌ای ندارد."
+        emptyText="این درس پیش‌نیاز ندارد."
         onSelectCourse={onSelectCourse}
       />
       {/* Corequisite relations */}
@@ -127,7 +127,7 @@ export default function CourseDetails({
         title="هم‌نیازها"
         courses={corequisites}
         tone="coreq"
-        emptyText="این درس هم‌نیاز ثبت‌شده‌ای ندارد."
+        emptyText="این درس هم‌نیاز ندارد."
         onSelectCourse={onSelectCourse}
       />
       {/* Footer tip, pinned to the bottom with mt-auto */}
