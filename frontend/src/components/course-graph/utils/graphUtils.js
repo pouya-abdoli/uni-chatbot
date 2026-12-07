@@ -4,7 +4,13 @@ export const getId = (nodeOrId) =>
     : String(nodeOrId);
 
 export const getRelationColor = (type, highlighted) => {
-  if (type === "prereq") return highlighted ? "#1764d5" : "#8bb2f4";
-  if (type === "coreq") return highlighted ? "#8b5cf6" : "#c4b0f5";
+  if (type === "prereq") {
+    return highlighted ? "#dc2626" : "#fca5a5";
+  }
+
+  if (type === "coreq") {
+    return highlighted ? "#059669" : "#6ee7b7";
+  }
+
   return "#b8c5dc";
 };
