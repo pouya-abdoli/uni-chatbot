@@ -15,11 +15,13 @@ import { courseIcons } from "@/constants/courseIcons";
 function RelationSection({ title, courses, tone, onSelectCourse, emptyText }) {
   const prereq = tone === "prereq";
   // Pre-compute tone-dependent classes once instead of inline ternaries everywhere.
-  const titleColor = prereq ? "text-blue-800" : "text-violet-800";
-  const dot = prereq ? "bg-blue-600" : "bg-violet-500";
+  const titleColor = prereq ? "text-red-800" : "text-emerald-800";
+
+  const dot = prereq ? "bg-red-600" : "bg-emerald-600";
+
   const chip = prereq
-    ? "bg-[#edf3ff] text-[#183b7c] hover:bg-[#e1ebff]"
-    : "bg-[#f3efff] text-[#4c3685] hover:bg-[#ebe4ff]";
+    ? "bg-[#fff1f2] text-[#9f1239] hover:bg-[#ffe4e6]"
+    : "bg-[#ecfdf5] text-[#065f46] hover:bg-[#d1fae5]";
   return (
     <section className="border-t border-[#edf0f8] px-5 py-4">
       {/* Section header: colored dot + title + count badge on the far side */}

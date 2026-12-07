@@ -94,8 +94,8 @@ function getLabelTexture(title) {
 
 const nodeColors = {
   selected: "#155ac2",
-  prereq: "#2563eb",
-  coreq: "#8b5cf6",
+  prereq: "#ef4444",
+  coreq: "#10b981",
   neutral: "#8da5cd",
 };
 
