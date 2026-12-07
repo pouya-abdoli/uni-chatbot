@@ -2,128 +2,276 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import * as THREE from "three";
+
 import { BookOpen } from "lucide-react";
 import { courseIcons } from "@/constants/courseIcons";
 
 const iconTextureCache = new Map();
 const labelTextureCache = new Map();
 
+export const nodeColors = {
+  selected: "#60a5fa",
+  hovered: "#a5c8ff",
+  prereq: "#fb7185",
+  coreq: "#34d399",
+  neutral: "#647da8",
+};
+
+/* ------------------------------------------------------------------ */
+/* Shared geometries (one copy for every node instead of one per node) */
+/* ------------------------------------------------------------------ */
+
+const sharedGeometry = {
+  sphere: new THREE.SphereGeometry(5, 32, 32),
+};
+
+/* ------------------------------ Textures ----------------------------- */
+
+function createGlowTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+
+  const context = canvas.getContext("2d");
+  const gradient = context.createRadialGradient(128, 128, 5, 128, 128, 128);
+
+  gradient.addColorStop(0, "rgba(255, 255, 255, 0.6)");
+  gradient.addColorStop(0.35, "rgba(255, 255, 255, 0.22)");
+  gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 256, 256);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  return texture;
+}
+
+const glowTexture = createGlowTexture();
+
 function getIconTexture(courseCode) {
   const Icon = courseIcons[String(courseCode)] || BookOpen;
+
   if (iconTextureCache.has(Icon)) return iconTextureCache.get(Icon);
 
   const host = document.createElement("div");
   const root = createRoot(host);
+
   flushSync(() => {
-    root.render(createElement(Icon, { size: 96, strokeWidth: 1.8, color: "#ffffff" }));
+    root.render(
+      createElement(Icon, { size: 96, strokeWidth: 1.8, color: "#ffffff" }),
+    );
   });
 
   const rawSvg = host.querySelector("svg")?.outerHTML;
+
   const svg = rawSvg?.includes("xmlns=")
     ? rawSvg
     : rawSvg?.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+
   root.unmount();
   host.remove();
 
-  if (!svg) {
-    const fallbackCanvas = document.createElement("canvas");
-    const fallback = new THREE.CanvasTexture(fallbackCanvas);
-    iconTextureCache.set(Icon, fallback);
-    return fallback;
-  }
-
   const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
+  canvas.width = 192;
+  canvas.height = 192;
+
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+
   iconTextureCache.set(Icon, texture);
 
+  if (!svg) return texture;
+
   const image = new Image();
+
   image.onload = () => {
     const context = canvas.getContext("2d");
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 12, 12, 104, 104);
+    context.clearRect(0, 0, 192, 192);
+    context.drawImage(image, 24, 24, 144, 144);
     texture.needsUpdate = true;
   };
-  image.onerror = () => {
-    const context = canvas.getContext("2d");
-    context.fillStyle = "#ffffff";
-    context.font = "bold 76px sans-serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText("•", 64, 64);
-    texture.needsUpdate = true;
-  };
+
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
   return texture;
 }
 
-function getLabelTexture(title) {
+/* ------------------------------ Labels ------------------------------- */
+
+// Labels are drawn at a fixed on-screen size (in CSS pixels), no matter how far
+// the node is from the camera, so they are always sharp and readable.
+const LABEL_BASE_HEIGHT = 36;
+const LABEL_FONT_SIZE = 17;
+const LABEL_FONT = `700 ${LABEL_FONT_SIZE}px Vazirmatn, sans-serif`;
+
+// Updated by the graph so label sizes can be converted from pixels to scene units.
+const labelView = {
+  k: 600 / (2 * Math.tan((50 * Math.PI) / 360)),
+  cameraPosition: new THREE.Vector3(0, 0, 600),
+};
+
+export function setLabelViewport(heightPx, fovDegrees = 50) {
+  labelView.k = heightPx / (2 * Math.tan((fovDegrees * Math.PI) / 360));
+}
+
+// Labels shrink gently when you zoom out (and grow a little when you zoom in),
+// then fade away when the camera is very far so they never pile up.
+const LABEL_REF_DISTANCE = 450;
+const LABEL_MIN_RATIO = 0.62;
+const LABEL_MAX_RATIO = 1.15;
+const LABEL_FADE_START = 1100;
+const LABEL_FADE_END = 1700;
+
+function getLabelEntry(title) {
   const key = String(title || "");
+
   if (labelTextureCache.has(key)) return labelTextureCache.get(key);
 
+  // Render at least 2x, and at the screen's pixel ratio on dense displays.
+  const dpr = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1)));
+
   const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 112;
   const context = canvas.getContext("2d");
 
-  context.fillStyle = "rgba(255, 255, 255, 0.97)";
-  context.beginPath();
-  context.roundRect(8, 8, 496, 96, 28);
-  context.fill();
+  context.font = LABEL_FONT;
+  const textWidth = context.measureText(key).width;
+  const width = Math.min(340, Math.max(90, Math.ceil(textWidth + 48)));
+  const height = LABEL_BASE_HEIGHT;
 
-  context.strokeStyle = "rgba(37, 99, 235, 0.24)";
-  context.lineWidth = 3;
-  context.stroke();
-
-  context.direction = "rtl";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillStyle = "#17336b";
-  context.font = "700 36px Vazirmatn, sans-serif";
-
-  const text = key.length > 23 ? `${key.slice(0, 22)}…` : key;
-  context.fillText(text, 256, 57, 455);
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  labelTextureCache.set(key, texture);
-  return texture;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 16;
+
+  const entry = { texture, aspect: width / height };
+
+  const draw = () => {
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, width, height);
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+
+    const fill = context.createLinearGradient(0, 0, 0, height);
+    fill.addColorStop(0, "rgba(18, 36, 72, 0.96)");
+    fill.addColorStop(1, "rgba(8, 18, 40, 0.96)");
+
+    context.beginPath();
+    context.roundRect(1.5, 1.5, width - 3, height - 3, (height - 3) / 2);
+    context.fillStyle = fill;
+    context.fill();
+
+    const stroke = context.createLinearGradient(0, 0, 0, height);
+    stroke.addColorStop(0, "rgba(147, 197, 253, 0.85)");
+    stroke.addColorStop(1, "rgba(96, 165, 250, 0.35)");
+    context.strokeStyle = stroke;
+    context.lineWidth = 1.5;
+    context.stroke();
+
+    context.direction = "rtl";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillStyle = "#f1f5ff";
+    context.font = LABEL_FONT;
+    context.fillText(key, width / 2, height / 2 + 1, width - 28);
+
+    texture.needsUpdate = true;
+  };
+
+  draw();
+
+  // Redraw once the Persian font is really available.
+  document.fonts
+    ?.load(LABEL_FONT, key)
+    .then(draw)
+    .catch(() => {});
+
+  labelTextureCache.set(key, entry);
+
+  return entry;
 }
 
-const nodeColors = {
-  selected: "#155ac2",
-  prereq: "#ef4444",
-  coreq: "#10b981",
-  neutral: "#8da5cd",
-};
+const tmpPosition = new THREE.Vector3();
+
+// Sizes and fades a label from the node's distance to the camera.
+function applyLabelScale(group) {
+  const { label, labelEntry, labelHeightPx, labelOpacity, target } =
+    group.userData;
+
+  const distance = Math.max(
+    1,
+    group.getWorldPosition(tmpPosition).distanceTo(labelView.cameraPosition),
+  );
+
+  const ratio = Math.min(
+    LABEL_MAX_RATIO,
+    Math.max(LABEL_MIN_RATIO, LABEL_REF_DISTANCE / distance),
+  );
+
+  // Divide by the group scale so the node's own scaling doesn't change the label.
+  const unit = (labelHeightPx * ratio) / labelView.k / group.scale.x;
+  label.scale.set(unit * labelEntry.aspect, unit, 1);
+
+  const fade = target?.keepLabel
+    ? 1
+    : Math.min(
+        1,
+        Math.max(
+          0,
+          (LABEL_FADE_END - distance) / (LABEL_FADE_END - LABEL_FADE_START),
+        ),
+      );
+
+  label.material.opacity = labelOpacity * fade;
+  label.visible = label.material.opacity > 0.02;
+}
+
+// Call every frame (or when the camera moves) to keep labels in sync.
+export function updateLabelScales(camera, groups) {
+  labelView.cameraPosition.copy(camera.position);
+
+  for (const group of groups) {
+    if (group.userData.labelOpacity > 0.01) applyLabelScale(group);
+  }
+}
+
+/* ------------------------------ Node build --------------------------- */
 
 export function createCourseNode(course) {
   const group = new THREE.Group();
+
+  const glow = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: nodeColors.neutral,
+      transparent: true,
+      opacity: 0.35,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  glow.scale.set(26, 26, 1);
+  glow.renderOrder = 0;
+  group.add(glow);
+
   const sphere = new THREE.Mesh(
-    new THREE.SphereGeometry(5.2, 24, 24),
+    sharedGeometry.sphere,
     new THREE.MeshStandardMaterial({
       color: nodeColors.neutral,
-      roughness: 0.38,
-      metalness: 0.08,
+      roughness: 0.3,
+      metalness: 0.2,
       emissive: nodeColors.neutral,
-      emissiveIntensity: 0.16,
+      emissiveIntensity: 0.4,
     }),
   );
   sphere.renderOrder = 1;
   group.add(sphere);
-
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(6.7, 0.45, 8, 40),
-    new THREE.MeshBasicMaterial({
-      color: nodeColors.neutral,
-      transparent: true,
-      opacity: 0.35,
-    }),
-  );
-  halo.renderOrder = 2;
-  group.add(halo);
 
   const icon = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -133,29 +281,134 @@ export function createCourseNode(course) {
       depthWrite: false,
     }),
   );
-  icon.scale.set(6.8, 6.8, 1);
+  icon.scale.set(6.5, 6.5, 1);
   icon.renderOrder = 10;
   group.add(icon);
 
+  const labelEntry = getLabelEntry(course.title);
+
   const label = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: getLabelTexture(course.title),
+      map: labelEntry.texture,
       transparent: true,
+      opacity: 0,
       depthTest: false,
       depthWrite: false,
+      sizeAttenuation: false, // constant size on screen = always crisp
     }),
   );
-  label.position.set(0, 10.5, 0);
-  label.scale.set(28, 6.1, 1);
+  label.center.set(0.5, -0.45); // sits above the node with a small gap
+  label.position.set(0, 8, 0);
+  label.visible = false;
   label.renderOrder = 11;
+  label.raycast = () => {}; // labels never steal hover or clicks from nodes
   group.add(label);
 
-  group.userData = { courseCode: String(course.code), sphere, halo, icon, label };
+  group.scale.setScalar(0.92);
+
+  group.userData = {
+    courseCode: String(course.code),
+    sphere,
+    glow,
+    icon,
+    label,
+    labelEntry,
+    labelHeightPx: 30,
+    labelOpacity: 0,
+    target: null,
+    targetColor: new THREE.Color(nodeColors.neutral),
+  };
+
+  applyLabelScale(group);
+
   return group;
 }
 
-export function updateCourseNodeAppearance(group, { selected, relationType }) {
+/* ------------------------- Smooth transitions ------------------------ */
+
+const animatingNodes = new Set();
+let animationFrame = null;
+
+function stepAnimations() {
+  const k = 0.2; // easing speed per frame
+
+  for (const group of animatingNodes) {
+    const { sphere, glow, icon, target, targetColor } = group.userData;
+
+    if (!target) {
+      animatingNodes.delete(group);
+      continue;
+    }
+
+    const lerp = (from, to) => from + (to - from) * k;
+
+    sphere.material.color.lerp(targetColor, k);
+    sphere.material.emissive.lerp(targetColor, k);
+    glow.material.color.lerp(targetColor, k);
+
+    sphere.material.emissiveIntensity = lerp(
+      sphere.material.emissiveIntensity,
+      target.emissive,
+    );
+    glow.material.opacity = lerp(glow.material.opacity, target.glow);
+    icon.material.opacity = lerp(icon.material.opacity, target.icon);
+
+    group.scale.setScalar(lerp(group.scale.x, target.scale));
+    group.userData.labelHeightPx = lerp(
+      group.userData.labelHeightPx,
+      target.labelHeightPx,
+    );
+    group.userData.labelOpacity = lerp(
+      group.userData.labelOpacity,
+      target.label,
+    );
+    applyLabelScale(group);
+
+    const settled =
+      Math.abs(group.scale.x - target.scale) < 0.002 &&
+      Math.abs(group.userData.labelHeightPx - target.labelHeightPx) < 0.1 &&
+      Math.abs(group.userData.labelOpacity - target.label) < 0.01 &&
+      Math.abs(glow.material.opacity - target.glow) < 0.01;
+
+    if (settled) {
+      group.scale.setScalar(target.scale);
+      glow.material.opacity = target.glow;
+      icon.material.opacity = target.icon;
+      group.userData.labelHeightPx = target.labelHeightPx;
+      group.userData.labelOpacity = target.label;
+      sphere.material.color.copy(targetColor);
+      sphere.material.emissive.copy(targetColor);
+      glow.material.color.copy(targetColor);
+      applyLabelScale(group);
+      animatingNodes.delete(group);
+    }
+  }
+
+  animationFrame = animatingNodes.size
+    ? requestAnimationFrame(stepAnimations)
+    : null;
+}
+
+function startAnimations() {
+  if (animationFrame == null) {
+    animationFrame = requestAnimationFrame(stepAnimations);
+  }
+}
+
+/**
+ * Updates how a node looks.
+ *  - selected:     the course the user picked
+ *  - relationType: "prereq" | "coreq" | undefined (relation to the selection)
+ *  - hovered:      the pointer is over this node
+ *  - dimmed:       another node is being inspected, fade this one back
+ */
+export function updateCourseNodeAppearance(
+  group,
+  { selected = false, relationType, hovered = false, dimmed = false } = {},
+) {
   if (!group?.userData?.sphere) return;
+
+  const related = Boolean(relationType);
 
   const color = selected
     ? nodeColors.selected
@@ -163,12 +416,25 @@ export function updateCourseNodeAppearance(group, { selected, relationType }) {
       ? nodeColors.prereq
       : relationType === "coreq"
         ? nodeColors.coreq
-        : nodeColors.neutral;
+        : hovered
+          ? nodeColors.hovered
+          : nodeColors.neutral;
 
-  group.userData.sphere.material.color.set(color);
-  group.userData.sphere.material.emissive.set(color);
-  group.userData.halo.material.color.set(color);
-  group.userData.halo.material.opacity = selected ? 0.9 : relationType ? 0.65 : 0.12;
-  group.userData.label.material.opacity = selected || relationType ? 1 : 0.28;
-  group.scale.setScalar(selected ? 1.22 : relationType ? 1.08 : 0.92);
+  const fade = dimmed ? 0.4 : 1;
+
+  group.userData.targetColor.set(color);
+
+  group.userData.target = {
+    emissive: selected ? 0.8 : hovered ? 0.65 : 0.35,
+    glow: (selected ? 1 : related ? 0.75 : hovered ? 0.85 : 0.35) * fade,
+    icon: dimmed ? 0.35 : 1,
+    // Hovered nodes use the tooltip instead of the 3D label.
+    label: (selected || related) && !hovered ? 1 : 0,
+    scale: selected ? 1.25 : hovered ? 1.18 : related ? 1.08 : 0.92,
+    labelHeightPx: selected ? 36 : 30,
+    keepLabel: selected,
+  };
+
+  animatingNodes.add(group);
+  startAnimations();
 }
