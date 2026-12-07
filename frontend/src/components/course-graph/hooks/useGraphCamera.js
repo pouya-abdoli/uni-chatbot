@@ -2,13 +2,13 @@ import { useCallback, useEffect, useRef } from "react";
 import { getId } from "../utils/graphUtils";
 
 // Closest / farthest the camera may sit from the focused group (world units).
-const MIN_DISTANCE = 230;
+const MIN_DISTANCE = 150;
 const MAX_DISTANCE = 900;
 
 // Extra room around the nodes: labels are wider than the spheres, and the
 // legend + controls cover part of the canvas.
 const LABEL_PADDING = 45;
-const VIEW_MARGIN = 1.3;
+const VIEW_MARGIN = 1.05;
 
 const nodeCode = (node) => String(node.code ?? node.id);
 
@@ -16,6 +16,7 @@ export default function useGraphCamera({
   graphRef,
   graphData,
   selectedCourseCode,
+  refitKey, // change this value to re-frame the selection (e.g. the eye toggle)
 }) {
   const hasInitialFitRef = useRef(false);
   const pendingFitRef = useRef(false);
@@ -83,10 +84,7 @@ export default function useGraphCamera({
       const fitDistance =
         (radius / Math.sin(Math.min(halfFovV, halfFovH))) * VIEW_MARGIN;
 
-      const distance = Math.min(
-        MAX_DISTANCE,
-        Math.max(MIN_DISTANCE, fitDistance),
-      );
+      const distance = Math.min(MAX_DISTANCE, Math.max(MIN_DISTANCE, fitDistance));
 
       // Keep the current viewing direction.
       const direction = currentTarget
@@ -111,7 +109,8 @@ export default function useGraphCamera({
     [graphRef, selectedCourseCode],
   );
 
-  // New selection: move right away, then correct once the layout has settled.
+  // New selection (or refitKey change): move right away, then correct once the
+  // layout has settled.
   useEffect(() => {
     if (selectedCourseCode == null) {
       pendingFitRef.current = false;
@@ -122,7 +121,7 @@ export default function useGraphCamera({
     const timer = setTimeout(() => fitSelection(700), 250);
 
     return () => clearTimeout(timer);
-  }, [selectedCourseCode, fitSelection]);
+  }, [selectedCourseCode, refitKey, fitSelection]);
 
   const zoomGraph = useCallback(
     (factor) => {
