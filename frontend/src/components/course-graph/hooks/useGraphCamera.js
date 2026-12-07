@@ -155,7 +155,7 @@ export default function useGraphCamera({
 
     pendingFitRef.current = false;
     graph.controls()?.reset?.();
-    requestAnimationFrame(() => graph.zoomToFit(700, 150));
+    requestAnimationFrame(() => graph.zoomToFit(700, 40));
     hasInitialFitRef.current = true;
   }, [graphRef]);
 
