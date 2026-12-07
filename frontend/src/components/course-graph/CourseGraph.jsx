@@ -195,7 +195,7 @@ export default function CourseGraph({
     const graph = graphRef.current;
     if (!graph) return;
 
-    graph.d3Force("charge")?.strength(-50);
+    graph.d3Force("charge")?.strength(-35);
     graph.d3Force("link")?.distance(85);
     graph.d3ReheatSimulation();
   }, [visibleGraphData]);
