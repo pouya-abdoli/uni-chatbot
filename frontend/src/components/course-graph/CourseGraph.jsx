@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
@@ -16,7 +17,6 @@ import useGraphCamera from "./hooks/useGraphCamera";
 import useGraphDimensions from "./hooks/useGraphDimensions";
 import useGraphFullscreen from "./hooks/useGraphFullscreen";
 
-import { GRAPH_PANEL_HEIGHT } from "./graphLayout";
 import { getId, getRelationColor } from "./utils/graphUtils";
 
 const DIMMED_LINK_COLOR = "rgba(120, 150, 200, 0.10)";
@@ -288,8 +288,8 @@ export default function CourseGraph({
   return (
     <section
       ref={panelRef}
-      className="course-graph-panel relative min-h-0 min-w-0 overflow-hidden rounded-[24px] border border-[#263653] shadow-[0_12px_50px_rgba(2,8,23,0.3)]"
-      style={{ height: GRAPH_PANEL_HEIGHT, background: "#050b1b" }}
+      className="course-graph-panel relative h-full min-h-0 min-w-0 overflow-hidden rounded-[24px] border border-[#263653] shadow-[0_12px_50px_rgba(2,8,23,0.3)]"
+      style={{ background: "#050b1b" }}
     >
       <style>{`
         .course-graph-panel:fullscreen {
@@ -341,8 +341,7 @@ export default function CourseGraph({
 
       <div
         ref={containerRef}
-        className="graph-canvas relative w-full"
-        style={{ height: GRAPH_PANEL_HEIGHT }}
+        className="graph-canvas relative h-full w-full"
       >
         <ForceGraph3D
           ref={graphRef}
