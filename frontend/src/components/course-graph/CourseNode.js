@@ -11,10 +11,10 @@ const labelTextureCache = new Map();
 
 export const nodeColors = {
   selected: "#60a5fa",
-  hovered: "#a5c8ff",
+  hovered: "#7895bd",
   prereq: "#fb7185",
   coreq: "#34d399",
-  neutral: "#647da8",
+  neutral: "#1E3A5F",
 };
 
 /* ------------------------------------------------------------------ */
@@ -425,8 +425,8 @@ export function updateCourseNodeAppearance(
   group.userData.targetColor.set(color);
 
   group.userData.target = {
-    emissive: selected ? 0.8 : hovered ? 0.65 : 0.35,
-    glow: (selected ? 1 : related ? 0.75 : hovered ? 0.85 : 0.35) * fade,
+    emissive: selected ? 0.8 : hovered ? 0.4 : 0.35,
+    glow: (selected ? 1 : related ? 0.75 : hovered ? 0.65 : 0.55) * fade,
     icon: dimmed ? 0.35 : 1,
     // Hovered nodes use the tooltip instead of the 3D label.
     label: (selected || related) && !hovered ? 1 : 0,
