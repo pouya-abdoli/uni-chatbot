@@ -166,7 +166,7 @@ export default function useGraphCamera({
     }
 
     if (!hasInitialFitRef.current) {
-      graphRef.current?.zoomToFit(800, 150);
+      graphRef.current?.zoomToFit(800, 5);
       hasInitialFitRef.current = true;
     }
   }, [fitSelection, graphRef]);

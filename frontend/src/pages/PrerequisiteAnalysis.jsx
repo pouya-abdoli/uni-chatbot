@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { GitFork, Network } from "lucide-react";
 import { fetchCourseGraph } from "@/services/api";
@@ -12,7 +13,7 @@ const getId = (nodeOrId) =>
 
 const PrerequisiteAnalysis = () => {
   const [graphData, setGraphData] = useState({ nodes: [], links: [] });
-  const [selectedCourseCode, setSelectedCourseCode] = useState("");
+  const [selectedCourseCode, setSelectedCourseCode] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -29,11 +30,6 @@ const PrerequisiteAnalysis = () => {
         const links = Array.isArray(data.links) ? data.links : [];
 
         setGraphData({ nodes, links });
-        if (nodes.length) {
-          setSelectedCourseCode(
-            (current) => current || String(nodes[0].code ?? nodes[0].id),
-          );
-        }
       } catch (requestError) {
         if (!controller.signal.aborted) setError(requestError.message);
       } finally {
