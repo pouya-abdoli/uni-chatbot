@@ -362,15 +362,13 @@ export default function CourseGraph({
           linkOpacity={0.85}
           linkWidth={(link) => (isHighlightedLink(link) ? 2.5 : 0.7)}
           linkCurvature={0.08}
-          linkDirectionalArrowLength={(link) =>
-            link.type === "prereq" ? (isHighlightedLink(link) ? 6 : 3.5) : 0
-          }
+          linkDirectionalArrowLength={0}
           linkDirectionalArrowColor={linkColor}
           linkDirectionalArrowRelPos={0.94}
           linkDirectionalArrowResolution={10}
           linkDirectionalParticles={(link) => (isHighlightedLink(link) ? 3 : 0)}
-          linkDirectionalParticleWidth={2}
-          linkDirectionalParticleSpeed={0.005}
+          linkDirectionalParticleWidth={4}
+          linkDirectionalParticleSpeed={0.003}
           linkDirectionalParticleColor={linkColor}
           // Simulation
           cooldownTicks={220}
