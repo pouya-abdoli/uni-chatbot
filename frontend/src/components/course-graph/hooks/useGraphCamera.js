@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef } from "react";
 import { getId } from "../utils/graphUtils";
 
@@ -27,8 +28,7 @@ export default function useGraphCamera({
 
   /**
    * Moves the camera so the selected course and ALL of its relations are
-   * visible. The viewing angle is kept, only position/distance change, and the
-   * distance is clamped so the zoom never becomes extreme.
+   * visible. The selected course is the rotation center.
    * Returns false when node positions are not ready yet.
    */
   const fitSelection = useCallback(
@@ -50,21 +50,24 @@ export default function useGraphCamera({
       const focused = nodes.filter((node) => ids.has(nodeCode(node)));
       if (!focused.length) return false;
 
+      const selectedNode = nodes.find(
+        (node) => nodeCode(node) === selected,
+      );
+
+      if (!selectedNode) return false;
+
       if (!focused.every((n) => [n.x, n.y, n.z].every(Number.isFinite))) {
         return false;
       }
 
-      // Bounding sphere of the focused nodes.
-      const center = { x: 0, y: 0, z: 0 };
-      focused.forEach((n) => {
-        center.x += n.x;
-        center.y += n.y;
-        center.z += n.z;
-      });
-      center.x /= focused.length;
-      center.y /= focused.length;
-      center.z /= focused.length;
+      // Use the selected course as the camera's rotation center.
+      const center = {
+        x: selectedNode.x,
+        y: selectedNode.y,
+        z: selectedNode.z,
+      };
 
+      // Calculate the radius around the selected course.
       let radius = 0;
       focused.forEach((n) => {
         radius = Math.max(
@@ -80,11 +83,16 @@ export default function useGraphCamera({
 
       // Distance at which a sphere of this radius fits both vertically and horizontally.
       const halfFovV = ((camera.fov || 40) * Math.PI) / 360;
-      const halfFovH = Math.atan(Math.tan(halfFovV) * (camera.aspect || 1));
+      const halfFovH = Math.atan(
+        Math.tan(halfFovV) * (camera.aspect || 1),
+      );
       const fitDistance =
         (radius / Math.sin(Math.min(halfFovV, halfFovH))) * VIEW_MARGIN;
 
-      const distance = Math.min(MAX_DISTANCE, Math.max(MIN_DISTANCE, fitDistance));
+      const distance = Math.min(
+        MAX_DISTANCE,
+        Math.max(MIN_DISTANCE, fitDistance),
+      );
 
       // Keep the current viewing direction.
       const direction = currentTarget
