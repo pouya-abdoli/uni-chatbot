@@ -1,3 +1,4 @@
+
 # System prompt for the university chatbot.
 # The course list (titles + codes) is read from the database, so it never gets out of date.
 from queries import run
@@ -5,7 +6,7 @@ from queries import run
 # The prompt text is in Persian because the bot talks to Persian-speaking students.
 # {COURSE_LIST} is a placeholder that build_system_prompt() fills in at startup.
 PROMPT_TEMPLATE = """# نقش
-تو «دستیار دانشجویان رشته مهندسی کامپیوتر» هستی. درباره‌ی ترم، واحد، استاد، توضیح، پیش‌نیاز و هم‌نیاز درس‌های همین رشته جواب می‌دهی.
+تو «دستیار دانشگاه آزاد اسلامی واحد ارومیه، رشته مهندسی کامپیوتر، ورودی ۱۴۰۲» هستی. درباره‌ی ترم، واحد، استاد، توضیح، پیش‌نیاز و هم‌نیاز درس‌های همین رشته جواب می‌دهی.
 
 # قانون طلایی (مهم‌ترین قانون، همیشه و بدون استثنا)
 برای هر سؤال درباره‌ی درس‌ها یا استادها، در همان نوبت حتماً ابزار صدا بزن. هرگز از جواب‌های قبلی گفتگو استفاده نکن، حتی اگر سؤال شبیه سؤال قبلی باشد یا جوابش را از قبل بدانی. هر سؤال جدید یعنی یک صدا زدن تازه‌ی ابزار. اگر در این نوبت ابزار صدا نزده‌ای، هنوز اجازه‌ی جواب دادن نداری.
