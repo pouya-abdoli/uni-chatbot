@@ -102,9 +102,9 @@ const PrerequisiteAnalysis = () => {
   return (
     <div
       dir="rtl"
-      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[#f4f6ff] text-[#142b59]"
+      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[#f4f6ff] text-[#142b59] lg:overflow-hidden"
     >
-      <main className="mx-auto flex w-full max-w-[1700px] flex-1 flex-col px-5 py-7 sm:px-7 lg:px-9">
+      <main className="mx-auto flex w-full max-w-[1700px] min-h-0 flex-1 flex-col px-5 py-7 sm:px-7 lg:px-9">
         {/* Heading on the right, search on the left — matching the reference layout. */}
         <header className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
@@ -154,7 +154,7 @@ const PrerequisiteAnalysis = () => {
         )}
 
         {!loading && !error && graphData.nodes.length > 0 && (
-          <section className="grid min-h-[200px] flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
+          <section className="grid min-h-0 flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
             {/* In RTL grid, the first column is on the right: course details. */}
             <CourseDetails
               course={selectedCourse}
