@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { Search, X } from "lucide-react";
 import { IconAlertTriangle } from "@tabler/icons-react";
 
 const PrerequisiteBanner = () => {
   const [isVisible, setIsVisible] = useState(true);
+  const navigate = useNavigate();
 
   if (!isVisible) return null;
 
@@ -19,7 +21,10 @@ const PrerequisiteBanner = () => {
       </button>
 
       {/* Prerequisite Checking Button */}
-      <button className="flex shrink-0 items-center gap-2 rounded-[14px] bg-blue-600 px-4 py-2.5 font-bold text-white shadow-md transition hover:bg-blue-700">
+      <button
+        onClick={() => navigate("/prerequisites")}
+        className="flex shrink-0 items-center gap-2 rounded-[14px] bg-blue-600 px-4 py-2.5 font-bold text-white shadow-md transition hover:bg-blue-700"
+      >
         <Search size={20} />
         بررسی پیش‌نیازها
       </button>
