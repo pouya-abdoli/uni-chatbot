@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { GitFork, Network } from "lucide-react";
 import { fetchCourseGraph } from "@/services/api";
@@ -54,9 +53,10 @@ const PrerequisiteAnalysis = () => {
 
   const selectedCourse = coursesByCode.get(String(selectedCourseCode));
 
-  const { prerequisites, corequisites } = useMemo(() => {
+  const { prerequisites, corequisites, dependentCourses } = useMemo(() => {
     const prerequisiteCodes = new Set();
     const corequisiteCodes = new Set();
+    const dependentCodes = new Set();
 
     for (const link of graphData.links) {
       const source = getId(link.source);
@@ -65,6 +65,11 @@ const PrerequisiteAnalysis = () => {
       // Prerequisite arrows point from the required course to the selected course.
       if (link.type === "prereq" && target === String(selectedCourseCode)) {
         prerequisiteCodes.add(source);
+      }
+
+      // Find courses that depend on the selected course.
+      if (link.type === "prereq" && source === String(selectedCourseCode)) {
+        dependentCodes.add(target);
       }
 
       // Co-requisites are mutual, so either edge direction is accepted.
@@ -83,7 +88,12 @@ const PrerequisiteAnalysis = () => {
       prerequisites: [...prerequisiteCodes]
         .map((code) => coursesByCode.get(code))
         .filter(Boolean),
+
       corequisites: [...corequisiteCodes]
+        .map((code) => coursesByCode.get(code))
+        .filter(Boolean),
+
+      dependentCourses: [...dependentCodes]
         .map((code) => coursesByCode.get(code))
         .filter(Boolean),
     };
@@ -150,6 +160,7 @@ const PrerequisiteAnalysis = () => {
               course={selectedCourse}
               prerequisites={prerequisites}
               corequisites={corequisites}
+              dependentCourses={dependentCourses}
               onSelectCourse={setSelectedCourseCode}
             />
 
