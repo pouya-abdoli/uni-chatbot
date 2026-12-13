@@ -163,8 +163,7 @@ export default function CourseDetails({
       <div className="mx-4 mb-4 mt-auto flex shrink-0 items-start gap-2 rounded-xl border border-[#dce7ff] bg-[#edf3ff] px-3 py-3 text-blue-800">
         <Lightbulb size={22} className="mt-0.5 shrink-0" />
         <div>
-          <h3 className="text-sm font-black">نکته</h3>
-          <p className="mt-1 text-[11px] leading-5 text-[#526b99]">
+          <p className="mt-1 text-[13px] leading-5 text-[#526b99]">
             برای مشاهده جزئیات هر درس، روی گره آن در نمودار کلیک کنید.
           </p>
         </div>
