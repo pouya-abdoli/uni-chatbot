@@ -37,8 +37,8 @@ const CourseHero = ({ course }) => {
       <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
         {/* Course title */}
         <div className="flex items-center gap-4 shrink-0">
-          <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
-            <Icon className="size-8" />
+          <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
+            <Icon className="size-12" />
           </div>
 
           <div>
