@@ -5,7 +5,7 @@ import { ChevronDown, Search } from "lucide-react";
 const normalize = (text) =>
   text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase();
 
-const CoursePicker = ({ courses, selectedTitle, onSelect }) => {
+const CoursePicker = ({ courses, onSelect }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -33,7 +33,7 @@ const CoursePicker = ({ courses, selectedTitle, onSelect }) => {
       <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
         <Search className= "text-brand text-[#243b72]" size={22} />
         <input
-          value={open ? query : selectedTitle}
+          value={open ? query : ""}
           onChange={(event) => {
             setQuery(event.target.value);
             setOpen(true);
@@ -46,7 +46,7 @@ const CoursePicker = ({ courses, selectedTitle, onSelect }) => {
           }}
           placeholder="نام یا کد درس را جست‌وجو کنید"
           aria-label="انتخاب درس"
-          className="min-w-0 flex-1 bg-transparent font-bold text-navy outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm font-bold text-navy outline-none"
         />
         <ChevronDown className="size-5 text-brand" />
       </div>

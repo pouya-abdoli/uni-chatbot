@@ -9,17 +9,22 @@ import CourseDescription from "@/components/course-details/CourseDescription";
 import CoursePath from "@/components/course-details/CoursePath";
 import InstructorList from "@/components/course-details/InstructorList";
 
-const DEFAULT_CODE = "4628132653"; // Data Structures
-
 const CourseDetailsPage = () => {
-  const { code = DEFAULT_CODE } = useParams();
+  const { code } = useParams();
   const navigate = useNavigate();
 
   // The graph endpoint already returns every course, so it fills the picker.
   const list = useAsync(fetchCourseGraph, "all");
-  const { data: course, loading, error } = useAsync(
-    (signal) => fetchCourseDetails(code, signal),
-    code,
+
+  // Nothing is requested until a course is chosen.
+  const {
+    data: course,
+    loading,
+    error,
+  } = useAsync(
+    (signal) =>
+      code ? fetchCourseDetails(code, signal) : Promise.resolve(null),
+    code ?? "none",
   );
 
   return (
@@ -50,7 +55,15 @@ const CourseDetailsPage = () => {
             فهرست درس‌ها دریافت نشد. اجرای سرور را بررسی کنید.
           </p>
         )}
-        {loading && <p role="status">در حال دریافت اطلاعات درس…</p>}
+
+        {!code && (
+          <p className="rounded-3xl border border-blue-100 bg-white p-10 text-center text-slate-500">
+            یک درس را انتخاب کنید تا جزئیات آن نمایش داده شود.
+          </p>
+        )}
+
+        {code && loading && <p role="status">در حال دریافت اطلاعات درس…</p>}
+
         {error && (
           <p role="alert" className="text-rose-700">
             اطلاعات درس دریافت نشد. اجرای سرور و کد درس را بررسی کنید.
@@ -62,7 +75,7 @@ const CourseDetailsPage = () => {
             <CourseHero course={course} />
             <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
               <CourseDescription course={course} />
-              <aside className="space-y-6">
+              <aside className="space-y-5">
                 <CoursePath
                   prerequisites={course.prerequisites}
                   requiredBy={course.required_by}
