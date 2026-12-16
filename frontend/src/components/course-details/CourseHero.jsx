@@ -61,7 +61,7 @@ const CourseHero = ({ course }) => {
             <div key={label} className="flex items-center gap-3">
               <FactIcon className="size-6 shrink-0 text-blue-100" />
 
-              <div>
+              <div className="flex flex-col items-center justify-center text-center">
                 <dt className="text-xs text-blue-200">{label}</dt>
 
                 <dd className="mt-1 whitespace-nowrap font-bold">{value}</dd>
