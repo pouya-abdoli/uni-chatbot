@@ -30,8 +30,8 @@ const CoursePicker = ({ courses, selectedTitle, onSelect }) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <div className="flex h-13 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
-        <Search className="size-5 text-brand" />
+      <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
+        <Search className= "text-brand text-[#243b72]" size={22} />
         <input
           value={open ? query : selectedTitle}
           onChange={(event) => {

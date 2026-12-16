@@ -24,8 +24,8 @@ export default function CourseGraphControls({
   };
   return (
     <div className="relative z-30 w-full sm:w-[350px] sm:flex-none">
-      <div className="flex h-11 items-center gap-3 rounded-2xl border border-[#e3e9f8] bg-white/90 px-4 shadow-sm focus-within:border-blue-300">
-        <Search size={22} className="shrink-0 text-[#243b72]" />
+      <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
+        <Search size={22} className="shrink-0 text-[#243b72] text-brand" />
         <input
           dir="rtl"
           value={query}
