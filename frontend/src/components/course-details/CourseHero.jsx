@@ -1,19 +1,10 @@
-import {
-  CalendarDays,
-  GraduationCap,
-  Hash,
-  Layers,
-  Network,
-} from "lucide-react";
+import { CalendarDays, GraduationCap, Hash, Layers } from "lucide-react";
 
 import { courseIcons } from "@/constants/courseIcons";
 import { toPersianDigits } from "@/lib/persian";
 
 const CourseHero = ({ course }) => {
-  const Icon =
-    course.code === "4628132653"
-      ? Network
-      : (courseIcons[course.code] ?? Network);
+  const Icon = courseIcons[course.code];
 
   const facts = [
     {
@@ -47,7 +38,7 @@ const CourseHero = ({ course }) => {
         {/* Course title */}
         <div className="flex items-center gap-4 shrink-0">
           <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
-            <Icon className="size-11" />
+            <Icon className="size-8" />
           </div>
 
           <div>
