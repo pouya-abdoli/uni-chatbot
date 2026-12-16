@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from fastapi.responses import StreamingResponse
@@ -6,6 +6,7 @@ from fastapi.responses import StreamingResponse
 from agent import ask
 from queries import curriculum_courses
 from course_graph import get_course_graph
+from course_page import get_course_page
 
 
 app = FastAPI()
@@ -46,3 +47,12 @@ def get_courses(semester: int):
 def get_course_graph_data():
     """Return all course nodes and their prerequisite/co-requisite relationships."""
     return get_course_graph()
+
+
+@app.get("/courses/{code}")
+def get_course(code: str):
+    """Return the details of one course."""
+    course = get_course_page(code)
+    if course is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+    return course

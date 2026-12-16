@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { ChevronDown, Search } from "lucide-react";
+
+// Treat Arabic ي/ك and the half-space like their Persian keyboard forms.
+const normalize = (text) =>
+  text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase();
+
+const CoursePicker = ({ courses, selectedTitle, onSelect }) => {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const matches = courses.filter((course) =>
+    normalize(`${course.title} ${course.code}`).includes(normalize(query)),
+  );
+
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+  };
+
+  const choose = (code) => {
+    onSelect(code);
+    close();
+  };
+
+  return (
+    <div
+      className="relative w-full md:w-90"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <div className="flex h-13 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
+        <Search className="size-5 text-brand" />
+        <input
+          value={open ? query : selectedTitle}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") close();
+            if (event.key === "Enter" && open && matches[0]) choose(matches[0].code);
+          }}
+          placeholder="نام یا کد درس را جست‌وجو کنید"
+          aria-label="انتخاب درس"
+          className="min-w-0 flex-1 bg-transparent font-bold text-navy outline-none"
+        />
+        <ChevronDown className="size-5 text-brand" />
+      </div>
+
+      {open && (
+        <ul className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1 shadow-lg">
+          {matches.map((course) => (
+            <li key={course.code}>
+              <button
+                type="button"
+                onClick={() => choose(course.code)}
+                className="w-full rounded-xl px-3 py-2 text-right text-sm font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50"
+              >
+                {course.title}
+              </button>
+            </li>
+          ))}
+          {matches.length === 0 && (
+            <li className="px-3 py-2 text-sm text-slate-500">درسی پیدا نشد.</li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default CoursePicker;

@@ -4,6 +4,7 @@ import AppLayout from "./layouts/AppLayout";
 import Home from "./pages/Home";
 import CurriculumChart from "./pages/CurriculumChart";
 import PrerequisiteAnalysis from "./pages/PrerequisiteAnalysis";
+import CourseDetailsPage from "./pages/CourseDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
       {
         path: "prerequisites",
         Component: PrerequisiteAnalysis,
+      },
+      {
+        path: "course-details/:code?",
+        Component: CourseDetailsPage,
       },
     ],
   },

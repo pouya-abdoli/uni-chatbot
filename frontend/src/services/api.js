@@ -16,3 +16,10 @@ export const fetchCourseGraph = async (signal) => {
   const { data } = await axios.get(`${API_BASE_URL}/course-graph`, { signal });
   return data;
 };
+
+
+// Fetch the full details of one course.
+export const fetchCourseDetails = async (code, signal) => {
+  const { data } = await axios.get(`${API_BASE_URL}/courses/${code}`, { signal });
+  return data;
+};
