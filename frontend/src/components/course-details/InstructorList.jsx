@@ -7,9 +7,12 @@ const InstructorList = ({ instructors }) => (
     {instructors.length === 0 ? (
       <p className="text-sm text-slate-500">هنوز استادی ثبت نشده است.</p>
     ) : (
-      <ul className="space-y-5">
+      <ul className="space-y-2">
         {instructors.map((name) => (
-          <li key={name} className="flex items-center gap-4 font-bold text-navy">
+          <li
+            key={name}
+            className="flex items-center gap-4 font-bold text-navy"
+          >
             <span className="rounded-full bg-blue-50 p-2.5">
               <User className="size-5 text-brand" />
             </span>
