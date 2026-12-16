@@ -9,20 +9,22 @@ import CourseDescription from "@/components/course-details/CourseDescription";
 import CoursePath from "@/components/course-details/CoursePath";
 import InstructorList from "@/components/course-details/InstructorList";
 
+const DEFAULT_CODE = "4628132653"; // Data Structures
+
 const CourseDetailsPage = () => {
-  const { code } = useParams();
+  const { code = DEFAULT_CODE } = useParams();
   const navigate = useNavigate();
 
   // The graph endpoint already returns every course, so it fills the picker.
   const list = useAsync(fetchCourseGraph, "all");
   const { data: course, loading, error } = useAsync(
-    (signal) => (code ? fetchCourseDetails(code, signal) : Promise.resolve(null)),
-    code ?? "none",
+    (signal) => fetchCourseDetails(code, signal),
+    code,
   );
 
   return (
     <div dir="rtl" className="h-full overflow-y-auto bg-[#f3f6ff] text-navy">
-      <main className="mx-auto w-full max-w-[1500px] space-y-6 px-6 py-6 lg:px-10">
+      <main className="mx-auto w-full max-w-[1500px] space-y-5 px-6 py-6 lg:px-10">
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <div className="rounded-3xl border border-blue-100 bg-white p-4">
@@ -43,17 +45,12 @@ const CourseDetailsPage = () => {
           />
         </header>
 
-        {!code && (
-          <p className="rounded-3xl border border-blue-100 bg-white p-10 text-center text-slate-500">
-            برای دیدن جزئیات، نام یا کد درس را جست‌وجو کنید.
-          </p>
-        )}
         {list.error && (
           <p role="alert" className="text-rose-700">
             فهرست درس‌ها دریافت نشد. اجرای سرور را بررسی کنید.
           </p>
         )}
-        {code && loading && <p role="status">در حال دریافت اطلاعات درس…</p>}
+        {loading && <p role="status">در حال دریافت اطلاعات درس…</p>}
         {error && (
           <p role="alert" className="text-rose-700">
             اطلاعات درس دریافت نشد. اجرای سرور و کد درس را بررسی کنید.
@@ -63,8 +60,8 @@ const CourseDetailsPage = () => {
         {course && (
           <>
             <CourseHero course={course} />
-            <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
-              <CourseDescription />
+            <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
+              <CourseDescription course={course} />
               <aside className="space-y-6">
                 <CoursePath
                   prerequisites={course.prerequisites}

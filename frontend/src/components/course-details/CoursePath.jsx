@@ -14,7 +14,7 @@ const Chips = ({ label, courses, tone, empty }) => (
           <li key={course.code}>
             <Link
               to={`/course-details/${course.code}`}
-              className={`block rounded-full px-4 py-2 text-sm font-bold ${tone}`}
+              className={`block rounded-full px-3 py-1.5 text-xs font-bold ${tone}`}
             >
               {course.title}
             </Link>
