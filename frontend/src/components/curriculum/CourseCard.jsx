@@ -2,6 +2,7 @@
 
 import { ChevronLeft, Layers, Link2, BookOpen } from "lucide-react";
 import { courseIcons } from "@/constants/courseIcons";
+import { toPersianDigits } from "@/lib/persian";
 
 // Tailwind styles associated with each course type
 const colorStyles = {
@@ -62,7 +63,7 @@ const CourseCard = ({ course }) => {
             </span>
 
             <h3 className="mt-2 text-[17px] font-extrabold leading-7 text-blue-950">
-              {course.title}
+              {toPersianDigits(course.title)}
             </h3>
           </div>
         </div>
@@ -70,7 +71,7 @@ const CourseCard = ({ course }) => {
         {/* Course Credits */}
         <div className="flex shrink-0 items-center gap-2 font-bold text-blue-950">
           <Layers size={20} className="text-blue-600" />
-          <span>{Number(course.credits).toLocaleString("fa-IR")} واحد</span>
+          <span>{toPersianDigits(course.credits)} واحد</span>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+import { toPersianDigits } from "@/lib/persian";
 
 import {
   Select,
@@ -6,10 +7,6 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
-
-// Convert English numbers to Persian numbers
-const toPersianDigits = (number) =>
-  String(number).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 
 const SemesterSelector = ({ semester, onSemesterChange }) => {
   return (

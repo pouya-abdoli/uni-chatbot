@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 
+import { toPersianDigits } from "@/lib/persian";
+
 // Normalize Persian digits to ASCII, convert ZWNJ to space,
 // collapse whitespace, and trim so queries match regardless of how they're typed.
 const normalize = (text) =>
@@ -110,7 +112,7 @@ const CoursePicker = ({
                   onClick={() => choose(course.code)}
                   className="w-full rounded-xl px-3 py-3 text-right text-sm font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50"
                 >
-                  {course.title}
+                  {toPersianDigits(course.title)}
                 </button>
               </li>
             ))
@@ -146,7 +148,7 @@ const CoursePicker = ({
                 }}
                 className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-200 hover:bg-blue-100"
               >
-                {suggestion}
+                {toPersianDigits(suggestion)}
               </button>
             ))}
           </div>

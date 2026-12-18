@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search, X, ChevronDown } from "lucide-react";
+import { toPersianDigits } from "@/lib/persian";
 
 export default function CourseGraphControls({
   courses = [],
@@ -96,7 +97,9 @@ export default function CourseGraphControls({
                         : "text-navy hover:bg-blue-50"
                     }`}
                   >
-                    <span className="truncate font-bold">{course.title}</span>
+                    <span className="truncate font-bold">
+                      {toPersianDigits(course.title)}
+                    </span>
                   </button>
                 );
               })

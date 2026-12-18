@@ -3,6 +3,7 @@ import { BookOpen, GitFork } from "lucide-react";
 
 import { courseIcons } from "@/constants/courseIcons";
 import Card from "./Card";
+import { toPersianDigits } from "@/lib/persian";
 
 function RelationSection({
   title,
@@ -48,7 +49,7 @@ function RelationSection({
                 onClick={() => onSelectCourse(String(item.code))}
                 className={`inline-flex max-w-full items-center gap-2 rounded-full px-3 py-2 text-right text-xs font-bold transition-colors ${chip}`}
               >
-                <span className="truncate">{item.title}</span>
+                <span className="truncate">{toPersianDigits(item.title)}</span>
               </button>
             );
           })}
