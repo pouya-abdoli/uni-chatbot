@@ -58,16 +58,15 @@ const CurriculumChart = () => {
         {/* Page Title and Selectors */}
         <section className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           {/* Page Heading */}
-          <div>
-            <div className="flex items-center gap-4">
-              <LayoutGrid size={46} className="text-blue-600" />
+          <div className="flex items-center gap-4">
+            <LayoutGrid size={46} className="shrink-0 text-blue-600" />
 
+            <div className="min-w-0">
               <h1 className="text-3xl font-black text-blue-950">چارت تحصیلی</h1>
+              <p className="mt-2 text-base text-blue-900">
+                نمای کلی درس‌ها و واحدهای این نیمسال
+              </p>
             </div>
-
-            <p className="mt-3 pr-14 text-base text-blue-900">
-              نمای کلی درس‌ها و واحدهای این نیمسال
-            </p>
           </div>
 
           {/* Entry Year and Semester Selectors */}
