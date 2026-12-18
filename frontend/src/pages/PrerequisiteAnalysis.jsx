@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { GitFork, Network } from "lucide-react";
+import { GitFork } from "lucide-react";
 import { fetchCourseGraph } from "@/services/api";
+import prerequisitesIllustration from "@/assets/prerequisites-illustration.png";
 import CourseGraph from "@/components/course-graph/CourseGraph";
 import CourseGraphControls from "@/components/course-graph/CourseGraphControls";
 import CourseDetails from "@/components/course-graph/CourseDetails";
@@ -156,13 +157,27 @@ const PrerequisiteAnalysis = () => {
         {!loading && !error && graphData.nodes.length > 0 && (
           <section className="grid min-h-0 flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
             {/* In RTL grid, the first column is on the right: course details. */}
-            <CourseDetails
-              course={selectedCourse}
-              prerequisites={prerequisites}
-              corequisites={corequisites}
-              dependentCourses={dependentCourses}
-              onSelectCourse={setSelectedCourseCode}
-            />
+            {selectedCourse ? (
+              <CourseDetails
+                course={selectedCourse}
+                prerequisites={prerequisites}
+                corequisites={corequisites}
+                dependentCourses={dependentCourses}
+                onSelectCourse={setSelectedCourseCode}
+              />
+            ) : (
+              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-[24px] border border-[#e5ebfa] bg-white shadow-[0_5px_18px_rgba(37,99,235,0.06)]">
+                <img
+                  src={prerequisitesIllustration}
+                  alt="بررسی پیش‌نیازها و هم‌نیازهای دروس"
+                  className="mb-5 w-full max-w-[340px] object-contain"
+                />
+
+                <p className="text-sm font-medium leading-7 text-[#687a9e]">
+                  برای مشاهده اطلاعات، یک درس را از نمودار انتخاب کنید.
+                </p>
+              </div>
+            )}
 
             {/* Keep the existing interactive 3D force graph in the large left panel. */}
             <CourseGraph
