@@ -9,11 +9,8 @@ const InstructorList = ({ instructors }) => (
     ) : (
       <ul className="space-y-2">
         {instructors.map((name) => (
-          <li
-            key={name}
-            className="flex items-center gap-4 font-bold text-navy"
-          >
-            <span className="rounded-full bg-blue-50 p-2.5">
+          <li key={name} className="flex items-center gap-2 text-sm">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-50">
               <User className="size-5 text-brand" />
             </span>
             {name}
