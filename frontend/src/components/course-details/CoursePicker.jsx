@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 
-// Normalize Persian digits to ASCII, convert ZWNJ to space, collapse whitespace, and trim so queries match regardless of how they're typed
+// Normalize Persian digits to ASCII, convert ZWNJ to space,
+// collapse whitespace, and trim so queries match regardless of how they're typed.
 const normalize = (text) =>
   text
     .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
@@ -57,8 +58,9 @@ const CoursePicker = ({
           onClick={() => setOpen(true)}
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
-            if (event.key === "Enter" && open && matches[0])
+            if (event.key === "Enter" && open && matches[0]) {
               choose(matches[0].code);
+            }
           }}
           placeholder="نام یا کد درس را جست‌وجو کنید"
           aria-label="انتخاب درس"
@@ -76,7 +78,20 @@ const CoursePicker = ({
             <X size={18} />
           </button>
         ) : (
-          !large && <ChevronDown className="size-5 text-brand" />
+          !large && (
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-label={open ? "بستن فهرست درس‌ها" : "باز کردن فهرست درس‌ها"}
+              className="shrink-0"
+            >
+              <ChevronDown
+                className={`size-5 text-brand transition-transform duration-200 ${
+                  open ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          )
         )}
       </div>
 
