@@ -70,7 +70,7 @@ const CourseCard = ({ course }) => {
         {/* Course Credits */}
         <div className="flex shrink-0 items-center gap-2 font-bold text-blue-950">
           <Layers size={20} className="text-blue-600" />
-          <span>{course.credits} واحد</span>
+          <span>{Number(course.credits).toLocaleString("fa-IR")} واحد</span>
         </div>
       </div>
 
