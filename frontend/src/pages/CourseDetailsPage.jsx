@@ -80,7 +80,7 @@ const CourseDetailsPage = () => {
             <img
               src={courseSelectionIllustration}
               alt="کلاه فارغ‌التحصیلی و نمادهای آموزشی"
-              className="w-full max-w-[390px] object-contain"
+              className="w-full max-w-[390px] object-contain -mt-5"
             />
 
             {/* Heading and description */}
