@@ -109,8 +109,8 @@ const PrerequisiteAnalysis = () => {
         {/* Heading on the right, search on the left — matching the reference layout. */}
         <header className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex size-[66px] shrink-0 items-center justify-center rounded-[20px] border border-blue-100 bg-white/80 text-blue-600 shadow-[0_6px_18px_rgba(37,99,235,0.08)]">
-              <GitFork size={37} strokeWidth={2.1} />
+            <div className="shrink-0 text-blue-600">
+              <GitFork size={46} strokeWidth={2.1} />
             </div>
             <div className="min-w-0">
               <h1 className="text-[25px] font-black leading-tight text-[#10285a] sm:text-[30px]">
