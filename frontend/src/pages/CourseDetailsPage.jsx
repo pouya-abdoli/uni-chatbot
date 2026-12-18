@@ -45,9 +45,7 @@ const CourseDetailsPage = () => {
         {/* Page header */}
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <div className="rounded-3xl border border-blue-100 bg-white p-4">
-              <BookOpenText className="size-9 text-brand" />
-            </div>
+            <BookOpenText size={46} className="shrink-0 text-brand" />
 
             <div>
               <h1 className="text-3xl font-black">جزئیات درس</h1>
