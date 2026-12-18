@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 
-// Normalize Persian digits to ASCII so queries typed with either
+// Normalize Persian digits to ASCII, convert ZWNJ to space, collapse whitespace, and trim so queries match regardless of how they're typed
 const normalize = (text) =>
-  text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
+  text
+    .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replace(/\u200c/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 const CoursePicker = ({
   courses = [],
