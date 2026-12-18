@@ -26,11 +26,21 @@ import {
 import sketch from "@/assets/gate-sketch.png";
 
 const items = [
-  { title: "خانه", icon: Home, path: "/" },
-  { title: "چارت تحصیلی", icon: CalendarDays, path: "/curriculum-chart" },
+  { title: "خانه", icon: Home, path: "/", match: ["/"] },
+  {
+    title: "چارت تحصیلی",
+    icon: CalendarDays,
+    path: "/curriculum-chart",
+    match: ["/curriculum-chart"],
+  },
   { title: "بررسی پیش‌نیاز و هم‌نیاز", icon: GitFork, path: "/prerequisites" },
   { title: "اطلاعات اساتید", icon: Users, path: "/professors" },
-  { title: "جزئیات درس", icon: BookOpenText, path: "/course-details" },
+  {
+    title: "جزئیات درس",
+    icon: BookOpenText,
+    path: "/course-details",
+    match: ["/course-details"],
+  },
   { title: "درباره سامانه", icon: Info, path: "/about" },
   { title: "راهنما", icon: BookOpen, path: "/help" },
   { title: "تنظیمات", icon: Settings, path: "/settings" },
@@ -41,6 +51,13 @@ const SideNav = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  const isItemActive = (item) =>
+    (item.match || [item.path]).some(
+      (path) =>
+        location.pathname === path ||
+        (path !== "/" && location.pathname.startsWith(`${path}/`)),
+    );
 
   return (
     <Sidebar
@@ -88,7 +105,7 @@ const SideNav = () => {
               {items.map((item) => {
                 // Capitalized so JSX treats it as a component (<Icon />), not a tag.
                 const Icon = item.icon;
-                const isActive = location.pathname === item.path;
+                const isActive = isItemActive(item);
 
                 return (
                   <SidebarMenuItem key={item.title}>

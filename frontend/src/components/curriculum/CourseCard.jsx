@@ -1,6 +1,8 @@
 // TODO: shrink fonts and icons when the grid becomes 3 columns on large screens
 
+import { useNavigate } from "react-router";
 import { ChevronLeft, Layers, Link2, BookOpen } from "lucide-react";
+
 import { courseIcons } from "@/constants/courseIcons";
 import { toPersianDigits } from "@/lib/persian";
 
@@ -34,12 +36,18 @@ const typeColors = {
 
 // Reusable card component for displaying course information
 const CourseCard = ({ course }) => {
+  const navigate = useNavigate();
+
   // Get the course-specific icon, or use BookOpen as fallback
   const Icon = courseIcons[course.code] || BookOpen;
 
   // Get the corresponding course type styles
   const color = typeColors[course.type] || "blue";
   const styles = colorStyles[color];
+
+  const handleCourseDetails = () => {
+    navigate(`/course-details/${course.code}`);
+  };
 
   return (
     <div
@@ -105,7 +113,11 @@ const CourseCard = ({ course }) => {
         </div>
 
         {/* Course Details Button */}
-        <button className="flex shrink-0 items-center gap-1 text-sm font-bold text-blue-600 transition hover:text-blue-800">
+        <button
+          type="button"
+          onClick={handleCourseDetails}
+          className="flex shrink-0 items-center gap-1 text-sm font-bold text-blue-600 transition hover:text-blue-800"
+        >
           جزئیات درس
           <ChevronLeft size={18} />
         </button>
