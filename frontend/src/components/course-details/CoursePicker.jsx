@@ -78,7 +78,11 @@ const CoursePicker = ({
 
       {/* Search results */}
       {open && (!large || query.trim()) && (
-        <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-[240px] overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
+        <ul
+          className={`absolute inset-x-0 top-[calc(100%+8px)] z-40 overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl ${
+            large ? "max-h-[240px]" : "max-h-[360px]"
+          }`}
+        >
           {matches.length > 0 ? (
             matches.map((course) => (
               <li key={course.code}>
