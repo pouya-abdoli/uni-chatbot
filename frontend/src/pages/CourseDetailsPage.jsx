@@ -49,7 +49,7 @@ const CourseDetailsPage = () => {
 
             <div>
               <h1 className="text-3xl font-black">جزئیات درس</h1>
-              <p className="mt-2 text-slate-500">
+              <p className="mt-2 text-slate-500 text-sm">
                 واحد، پیش‌نیازها، اساتید و جایگاه درس در چارت
               </p>
             </div>

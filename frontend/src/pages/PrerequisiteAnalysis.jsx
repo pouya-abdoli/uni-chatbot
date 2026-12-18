@@ -116,7 +116,7 @@ const PrerequisiteAnalysis = () => {
               <h1 className="text-[25px] font-black leading-tight text-[#10285a] sm:text-[30px]">
                 بررسی پیش‌نیاز و هم‌نیاز
               </h1>
-              <p className="mt-2 text-sm leading-7 text-[#52658d] sm:text-[15px]">
+              <p className="mt-2 text-sm leading-7 text-[#52658d] sm:text-sm">
                 مشاهده پیش‌نیازها و هم‌نیازهای هر درس به‌صورت گرافیکی و تعاملی
               </p>
             </div>

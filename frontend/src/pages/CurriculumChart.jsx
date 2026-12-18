@@ -63,7 +63,7 @@ const CurriculumChart = () => {
 
             <div className="min-w-0">
               <h1 className="text-3xl font-black text-blue-950">چارت تحصیلی</h1>
-              <p className="mt-2 text-base text-blue-900">
+              <p className="mt-2 text-sm text-blue-900">
                 نمای کلی درس‌ها و واحدهای این نیمسال
               </p>
             </div>
