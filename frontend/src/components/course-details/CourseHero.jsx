@@ -42,7 +42,7 @@ const CourseHero = ({ course }) => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-black lg:text-3xl">{course.title}</h2>
+            <h2 className="text-2xl font-black">{course.title}</h2>
           </div>
         </div>
 
