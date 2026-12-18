@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 
-// Treat Arabic ي/ك and the half-space like their Persian keyboard forms.
+// Normalize Persian digits to ASCII so queries typed with either
 const normalize = (text) =>
   text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
 
@@ -40,10 +40,7 @@ const CoursePicker = ({
           large ? "h-13 px-6" : "h-11"
         }`}
       >
-        <Search
-          className="shrink-0 text-brand text-[#243b72]"
-          size={25}
-        />
+        <Search className="shrink-0 text-brand text-[#243b72]" size={25} />
 
         <input
           dir="rtl"
@@ -75,13 +72,13 @@ const CoursePicker = ({
             <X size={18} />
           </button>
         ) : (
-          !large && <ChevronDown className="size-5 text-brand" />
+          <ChevronDown className="size-5 text-brand" />
         )}
       </div>
 
       {/* Search results */}
       {open && query.trim() && (
-        <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-72 overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
+        <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-[240px] overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
           {matches.length > 0 ? (
             matches.map((course) => (
               <li key={course.code}>
