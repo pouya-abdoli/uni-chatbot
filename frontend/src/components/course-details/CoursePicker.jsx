@@ -72,12 +72,12 @@ const CoursePicker = ({
             <X size={18} />
           </button>
         ) : (
-          <ChevronDown className="size-5 text-brand" />
+          !large && <ChevronDown className="size-5 text-brand" />
         )}
       </div>
 
       {/* Search results */}
-      {open && query.trim() && (
+      {open && (!large || query.trim()) && (
         <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-[240px] overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
           {matches.length > 0 ? (
             matches.map((course) => (
