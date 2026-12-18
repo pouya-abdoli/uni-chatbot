@@ -1,11 +1,16 @@
 import { useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 
 // Treat Arabic ي/ك and the half-space like their Persian keyboard forms.
 const normalize = (text) =>
-  text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase();
+  text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
 
-const CoursePicker = ({ courses, onSelect }) => {
+const CoursePicker = ({
+  courses = [],
+  onSelect,
+  large = false,
+  suggestions = [],
+}) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -25,14 +30,23 @@ const CoursePicker = ({ courses, onSelect }) => {
 
   return (
     <div
-      className="relative w-full md:w-90"
+      className={`relative w-full ${large ? "max-w-xl" : "md:w-90"}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
-        <Search className= "text-brand text-[#243b72]" size={22} />
+      <div
+        className={`flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 ${
+          large ? "h-13 px-6" : "h-11"
+        }`}
+      >
+        <Search
+          className="shrink-0 text-brand text-[#243b72]"
+          size={25}
+        />
+
         <input
+          dir="rtl"
           value={open ? query : ""}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -42,32 +56,81 @@ const CoursePicker = ({ courses, onSelect }) => {
           onClick={() => setOpen(true)}
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
-            if (event.key === "Enter" && open && matches[0]) choose(matches[0].code);
+            if (event.key === "Enter" && open && matches[0])
+              choose(matches[0].code);
           }}
           placeholder="نام یا کد درس را جست‌وجو کنید"
           aria-label="انتخاب درس"
-          className="min-w-0 flex-1 bg-transparent text-sm font-bold text-navy outline-none"
+          className={`min-w-0 flex-1 bg-transparent font-bold text-navy outline-none ${
+            large ? "text-base md:text-base" : "text-sm"
+          }`}
         />
-        <ChevronDown className="size-5 text-brand" />
+
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="پاک کردن جستجو"
+          >
+            <X size={18} />
+          </button>
+        ) : (
+          !large && <ChevronDown className="size-5 text-brand" />
+        )}
       </div>
 
-      {open && (
-        <ul className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1 shadow-lg">
-          {matches.map((course) => (
-            <li key={course.code}>
-              <button
-                type="button"
-                onClick={() => choose(course.code)}
-                className="w-full rounded-xl px-3 py-2 text-right text-sm font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50"
-              >
-                {course.title}
-              </button>
+      {/* Search results */}
+      {open && query.trim() && (
+        <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-72 overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
+          {matches.length > 0 ? (
+            matches.map((course) => (
+              <li key={course.code}>
+                <button
+                  type="button"
+                  onClick={() => choose(course.code)}
+                  className="w-full rounded-xl px-3 py-3 text-right text-sm font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50"
+                >
+                  {course.title}
+                </button>
+              </li>
+            ))
+          ) : (
+            <li className="px-3 py-3 text-center text-sm text-slate-400">
+              درسی پیدا نشد.
             </li>
-          ))}
-          {matches.length === 0 && (
-            <li className="px-3 py-2 text-sm text-slate-500">درسی پیدا نشد.</li>
           )}
         </ul>
+      )}
+
+      {/* Suggested courses */}
+      {large && suggestions.length > 0 && !query.trim() && (
+        <div className="mt-7">
+          <p className="mb-4 text-center text-sm font-semibold text-slate-500">
+            پیشنهاد برای شروع
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => {
+                  const selectedCourse = courses.find(
+                    (course) =>
+                      normalize(course.title) === normalize(suggestion),
+                  );
+
+                  if (selectedCourse) {
+                    choose(selectedCourse.code);
+                  }
+                }}
+                className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-200 hover:bg-blue-100"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );
