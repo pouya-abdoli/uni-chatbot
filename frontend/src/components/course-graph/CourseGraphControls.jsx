@@ -26,7 +26,7 @@ export default function CourseGraphControls({
   return (
     <div className="relative z-30 w-full sm:w-[350px] sm:flex-none">
       <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
-        <Search size={22} className="shrink-0 text-[#243b72]" />
+        <Search size={22} className="shrink-0 text-brand" />
 
         <input
           dir="rtl"
@@ -50,7 +50,7 @@ export default function CourseGraphControls({
             type="button"
             onClick={() => setQuery("")}
             aria-label="پاک کردن جستجو"
-            className="shrink-0"
+            className="shrink-0 text-brand"
           >
             <X size={17} />
           </button>
@@ -60,11 +60,13 @@ export default function CourseGraphControls({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="نمایش فهرست درس‌ها"
-          className="shrink-0 text-[#243b72]"
+          className="shrink-0 text-brand"
         >
           <ChevronDown
             size={19}
-            className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+            className={`transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
           />
         </button>
       </div>
@@ -78,7 +80,7 @@ export default function CourseGraphControls({
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-[320px] overflow-y-auto rounded-xl border bg-white p-1.5 shadow-xl">
+          <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-[320px] overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
             {results.length ? (
               results.map((course) => {
                 const code = String(course.code ?? course.id);
@@ -88,10 +90,10 @@ export default function CourseGraphControls({
                     key={code}
                     type="button"
                     onClick={() => chooseCourse(course)}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-3 text-right text-sm ${
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-right text-sm ${
                       code === String(selectedCourseCode)
                         ? "bg-blue-50 text-blue-800"
-                        : "hover:bg-slate-50"
+                        : "text-navy hover:bg-blue-50"
                     }`}
                   >
                     <span className="truncate font-bold">{course.title}</span>
