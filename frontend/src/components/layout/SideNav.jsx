@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 
 import {
@@ -33,7 +32,11 @@ const items = [
     path: "/curriculum-chart",
     match: ["/curriculum-chart"],
   },
-  { title: "بررسی پیش‌نیاز و هم‌نیاز", icon: GitFork, path: "/prerequisites" },
+  {
+    title: "بررسی پیش‌نیاز و هم‌نیاز",
+    icon: GitFork,
+    path: "/prerequisites",
+  },
   { title: "اطلاعات اساتید", icon: Users, path: "/professors" },
   {
     title: "جزئیات درس",
@@ -47,8 +50,6 @@ const items = [
 ];
 
 const SideNav = () => {
-  const [activeItem, setActiveItem] = useState(null);
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -66,7 +67,7 @@ const SideNav = () => {
       collapsible="icon"
       className="border-none **:data-[sidebar=sidebar]:bg-white"
     >
-      {/* Sidebar panel: vertical flex layout with a navy gradient and a rounded */}
+      {/* Sidebar Panel */}
       <div
         className="relative flex h-full flex-col overflow-hidden rounded-l-4xl
                    bg-[linear-gradient(160deg,#174A91_0%,#0B2D63_32%,#061A3D_68%,#020B20_100%)]"
@@ -78,13 +79,13 @@ const SideNav = () => {
         <div className="pointer-events-none absolute top-[45%] -left-24 h-72 w-72 rounded-full bg-indigo-500/10 blur-[100px]" />
 
         {/* Bottom Blue Glow */}
-        <div className=" pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-blue-700/15 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-blue-700/15 blur-[100px]" />
 
         {/* Navigation */}
         <SidebarContent className="relative z-10 bg-transparent pt-4">
           <SidebarGroup className="p-2">
-            {/* Sidebar trigger  */}
-            <div className="pb-8">
+            {/* Sidebar Trigger (Tablet/Desktop) */}
+            <div className="hidden pb-8 md:block">
               <SidebarTrigger
                 className="
                   size-8! min-w-8! shrink-0!
@@ -103,17 +104,13 @@ const SideNav = () => {
             {/* Navigation Items */}
             <SidebarMenu className="gap-1.5">
               {items.map((item) => {
-                // Capitalized so JSX treats it as a component (<Icon />), not a tag.
                 const Icon = item.icon;
                 const isActive = isItemActive(item);
 
                 return (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
-                      onClick={() => {
-                        setActiveItem(item.title);
-                        navigate(item.path);
-                      }}
+                      onClick={() => navigate(item.path)}
                       isActive={isActive}
                       tooltip={item.title}
                       className="
@@ -143,7 +140,7 @@ const SideNav = () => {
         </SidebarContent>
 
         {/* University Illustration */}
-        <SidebarFooter className=" pb-15 group-data-[collapsible=icon]:hidden">
+        <SidebarFooter className="pb-15 group-data-[collapsible=icon]:hidden">
           <img
             src={sketch}
             alt="University entrance"
