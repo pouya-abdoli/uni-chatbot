@@ -6,12 +6,11 @@ import { Thread } from "../components/thread.aui";
 const Home = () => {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="relative flex shrink-0 items-center justify-center">
-        <header className="flex items-center justify-center -mb-2">
-          {/* Icon logo */}
+      {/* Desktop Logos */}
+      <div className="relative hidden shrink-0 items-center justify-center md:flex">
+        <header className="-mb-2 flex items-center justify-center">
           <img src={logo} alt="Logo Icon" className="h-22 w-auto" />
 
-          {/* Text logo */}
           <img
             src={textLogo}
             alt="University Text Logo"
@@ -20,9 +19,10 @@ const Home = () => {
         </header>
       </div>
 
-      <main className="min-h-0 flex-1 overflow-hidden">
+      {/* Chat */}
+      <div className="min-h-0 flex-1 overflow-hidden">
         <Thread />
-      </main>
+      </div>
     </div>
   );
 };

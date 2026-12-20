@@ -1,10 +1,11 @@
 import { Outlet } from "react-router";
+import { Menu } from "lucide-react";
 
 import SideNav from "../components/layout/SideNav";
-
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
-import { Menu } from "lucide-react";
+import logo from "@/assets/logo-icon.png";
+import textLogo from "@/assets/university-text-logo.png";
 
 const MobileMenuButton = () => {
   const { toggleSidebar } = useSidebar();
@@ -14,7 +15,7 @@ const MobileMenuButton = () => {
       type="button"
       onClick={toggleSidebar}
       aria-label="Open navigation menu"
-      className="flex size-9 items-center justify-center rounded-md text-gray-700 hover:bg-gray-100"
+      className="flex size-9 shrink-0 items-center justify-center rounded-md text-gray-700 hover:bg-gray-100"
     >
       <Menu className="size-6" />
     </button>
@@ -39,8 +40,23 @@ const AppLayout = () => {
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white">
           {/* Mobile Header */}
-          <header className="flex h-14 shrink-0 items-center border-b border-gray-100 px-4 md:hidden">
+          <header className="relative flex h-14 shrink-0 items-center border-b border-gray-100 px-4 md:hidden">
             <MobileMenuButton />
+
+            {/* Centered Logos */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1">
+              <img
+                src={logo}
+                alt="Logo Icon"
+                className="h-8 w-auto object-contain"
+              />
+
+              <img
+                src={textLogo}
+                alt="University Text Logo"
+                className="h-10 w-auto max-w-[50vw] object-contain"
+              />
+            </div>
           </header>
 
           {/* Page Content */}
