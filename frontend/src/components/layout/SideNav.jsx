@@ -9,6 +9,7 @@ import {
   GitFork,
   Users,
   BookOpenText,
+  Menu,
 } from "lucide-react";
 
 import {
@@ -19,7 +20,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 import sketch from "@/assets/gate-sketch.png";
@@ -53,6 +54,8 @@ const SideNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const { toggleSidebar } = useSidebar();
+
   const isItemActive = (item) =>
     (item.match || [item.path]).some(
       (path) =>
@@ -84,21 +87,21 @@ const SideNav = () => {
         {/* Navigation */}
         <SidebarContent className="relative z-10 bg-transparent pt-4">
           <SidebarGroup className="p-2">
-            {/* Sidebar Trigger (Tablet/Desktop) */}
+            {/* Custom Sidebar Trigger */}
             <div className="hidden pb-8 md:block">
-              <SidebarTrigger
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                aria-label="Toggle sidebar"
                 className="
-                  size-8! min-w-8! shrink-0!
-                  ml-0! mr-1!
-                  bg-transparent
-                  text-white
-                  shadow-none
-                  hover:bg-transparent
-                  hover:text-white
-                  [&>svg]:size-[23px]!
-                  [&>svg]:stroke-2!
+                  flex size-8 min-w-8 items-center justify-center
+                  rounded-md bg-transparent text-white
+                  shadow-none transition-colors
+                  hover:bg-white/10
                 "
-              />
+              >
+                <Menu className="size-[23px] stroke-2" />
+              </button>
             </div>
 
             {/* Navigation Items */}
@@ -115,12 +118,9 @@ const SideNav = () => {
                       tooltip={item.title}
                       className="
                         h-10 rounded-full px-2 gap-3 text-[15px] font-semibold text-white transition-colors
-
                         hover:bg-[#0755CE]
-
                         group-data-[collapsible=icon]:size-10!
                         group-data-[collapsible=icon]:justify-center!
-
                         [&>svg]:size-6!
                         [&>svg]:shrink-0
                         [&>svg]:text-white

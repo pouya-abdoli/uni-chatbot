@@ -2,7 +2,24 @@ import { Outlet } from "react-router";
 
 import SideNav from "../components/layout/SideNav";
 
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
+
+import { Menu } from "lucide-react";
+
+const MobileMenuButton = () => {
+  const { toggleSidebar } = useSidebar();
+
+  return (
+    <button
+      type="button"
+      onClick={toggleSidebar}
+      aria-label="Open navigation menu"
+      className="flex size-9 items-center justify-center rounded-md text-gray-700 hover:bg-gray-100"
+    >
+      <Menu className="size-6" />
+    </button>
+  );
+};
 
 const AppLayout = () => {
   return (
@@ -23,7 +40,7 @@ const AppLayout = () => {
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white">
           {/* Mobile Header */}
           <header className="flex h-14 shrink-0 items-center border-b border-gray-100 px-4 md:hidden">
-            <SidebarTrigger className="size-9" />
+            <MobileMenuButton />
           </header>
 
           {/* Page Content */}
