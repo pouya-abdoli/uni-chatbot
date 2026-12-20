@@ -137,10 +137,10 @@ const SideNav = () => {
         />
 
         {/* Navigation */}
-        <SidebarContent className="relative z-10 bg-transparent pt-4">
+        <SidebarContent className="relative z-10 bg-transparent pt-2 pr-">
           <SidebarGroup className="p-2">
             {/* Sidebar Trigger */}
-            <div className="pb-8">
+            <div className="pb-3 md:pb-8">
               <button
                 type="button"
                 onClick={toggleSidebar}
