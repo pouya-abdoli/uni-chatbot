@@ -44,7 +44,7 @@ const CurriculumChart = () => {
   return (
     <div
       dir="rtl"
-      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[#f7f9ff] text-blue-950"
+      className="flex h-full min-h-0 flex-col overflow-y-auto text-blue-950"
     >
       <main className="mx-auto w-full max-w-[1500px] flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-10 lg:py-6">
 

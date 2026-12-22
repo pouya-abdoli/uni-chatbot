@@ -40,7 +40,7 @@ const CourseDetailsPage = () => {
   };
 
   return (
-    <div dir="rtl" className="h-full overflow-y-auto bg-[#f3f6ff] text-navy">
+    <div dir="rtl" className="h-full overflow-y-auto  text-navy">
       <main className="mx-auto w-full max-w-[1500px] space-y-5 px-6 py-6 lg:px-10">
         {/* Page header */}
         <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

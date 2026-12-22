@@ -103,7 +103,7 @@ const PrerequisiteAnalysis = () => {
   return (
     <div
       dir="rtl"
-      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[#f4f6ff] text-[#142b59] lg:overflow-hidden"
+      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[# text-[#142b59] lg:overflow-hidden"
     >
       <main className="mx-auto flex w-full max-w-[1700px] min-h-0 flex-1 flex-col px-5 py-7 sm:px-7 lg:px-9">
         {/* Heading on the right, search on the left — matching the reference layout. */}
