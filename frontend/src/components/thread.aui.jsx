@@ -194,11 +194,25 @@ const Composer = ({ autoFocus }) => {
       <div
         dir="rtl"
         data-slot="aui_composer-shell"
-        className="flex w-full flex-row items-center gap-3 rounded-3xl border border-neutral-300 bg-white p-2.5 transition-colors focus-within:border-blue-400"
+        className="
+    flex w-full flex-row items-center
+    gap-1.5 md:gap-3
+    rounded-2xl md:rounded-3xl
+    border border-neutral-300 bg-white
+    p-1.5 md:p-2.5
+    transition-colors focus-within:border-blue-400
+  "
       >
         <ComposerPrimitive.Input
           placeholder="سوال خود را بپرسید..."
-          className="aui-composer-input max-h-36 min-h-[44px] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-right text-base leading-6 outline-none placeholder:text-neutral-400"
+          className="
+      aui-composer-input
+      max-h-36 min-h-[32px] md:min-h-[44px]
+      min-w-0 flex-1 resize-none bg-transparent
+      px-2 py-1 md:py-2
+      text-base leading-5 md:leading-6
+      text-right outline-none placeholder:text-neutral-400
+    "
           rows={1}
           autoFocus={autoFocus}
           enterKeyHint="send"
@@ -230,7 +244,7 @@ const ComposerAction = () => {
                 type="button"
                 variant="default"
                 size="icon"
-                className="aui-composer-send size-10 rounded-full bg-blue-500 text-white hover:bg-blue-600"
+                className="aui-composer-send size-8 md:size-10 rounded-full bg-blue-500 text-white hover:bg-blue-600"
                 aria-label="Send message"
               />
             }
