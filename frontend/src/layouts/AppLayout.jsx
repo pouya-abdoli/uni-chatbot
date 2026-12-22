@@ -13,8 +13,7 @@ const MobileHeader = () => {
   return (
     <header
       className="
-        relative z-10 flex h-16 shrink-0 items-center
-        border-b border-gray-100 px-4 md:hidden
+        relative z-10 flex h-16 shrink-0 items-center px-4 md:hidden
       "
     >
       {/* Menu Button */}
