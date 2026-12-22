@@ -130,21 +130,23 @@ const ThreadScrollToBottom = () => {
 // Greeting shown on an empty chat.
 const ThreadWelcome = () => {
   return (
-    <div
-      dir="rtl"
-      className="mb-10 flex flex-col items-center gap-3 px-4 text-center"
-    >
-      <h1 className="text-3xl font-bold text-blue-950">سلام!</h1>
+<div
+  dir="rtl"
+  className="mb-6 flex flex-col items-center gap-2 px-3 text-center md:mb-10 md:gap-3 md:px-4"
+>
+  <h1 className="text-2xl font-bold text-blue-950 md:text-3xl">
+    سلام!
+  </h1>
 
-      <h2 className="text-2xl font-bold text-blue-950">
-        چطور می‌توانم به شما کمک کنم؟
-      </h2>
+  <h2 className="text-xl font-bold text-blue-950 md:text-2xl">
+    چطور می‌توانم به شما کمک کنم؟
+  </h2>
 
-      <p className="text-base text-blue-950">
-        پرسش‌های خود را درباره درس، پیش‌نیازها، برنامه درسی و سایر موارد
-        دانشگاهی بپرسید.
-      </p>
-    </div>
+  <p className="text-sm leading-6 text-blue-950 md:text-base md:leading-normal">
+    پرسش‌های خود را درباره درس، پیش‌نیازها، برنامه درسی و سایر موارد
+    دانشگاهی بپرسید.
+  </p>
+</div>
   );
 };
 
