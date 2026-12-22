@@ -40,13 +40,19 @@ const isNewChatView = (s) =>
   (!s.thread.isLoading || s.threads.isLoading);
 
 // Whole chat screen: welcome text, messages, and the footer with the composer.
-export const Thread = ({ autoFocus = true }) => {
+export const Thread = ({ autoFocus = true, welcomeIllustration }) => {
   const isEmpty = useAuiState(isNewChatView);
 
-  return <ThreadRoot isEmpty={isEmpty} autoFocus={autoFocus} />;
+  return (
+    <ThreadRoot
+      isEmpty={isEmpty}
+      autoFocus={autoFocus}
+      welcomeIllustration={welcomeIllustration}
+    />
+  );
 };
 
-const ThreadRoot = ({ isEmpty, autoFocus }) => {
+const ThreadRoot = ({ isEmpty, autoFocus, welcomeIllustration }) => {
   return (
     <ThreadPrimitive.Root
       className="aui-root aui-thread-root bg-background @container flex h-full flex-col"
@@ -70,7 +76,7 @@ const ThreadRoot = ({ isEmpty, autoFocus }) => {
           )}
         >
           <AuiIf condition={isNewChatView}>
-            <ThreadWelcome />
+            <ThreadWelcome illustration={welcomeIllustration} />
           </AuiIf>
 
           <div
@@ -128,25 +134,25 @@ const ThreadScrollToBottom = () => {
 };
 
 // Greeting shown on an empty chat.
-const ThreadWelcome = () => {
+const ThreadWelcome = ({ illustration }) => {
   return (
-<div
-  dir="rtl"
-  className="mb-6 flex flex-col items-center gap-2 px-3 text-center md:mb-10 md:gap-3 md:px-4"
->
-  <h1 className="text-2xl font-bold text-blue-950 md:text-3xl">
-    سلام!
-  </h1>
+    <div
+      dir="rtl"
+      className="mb-6 flex flex-col items-center gap-2 px-3 text-center md:mb-10 md:gap-3 md:px-4"
+    >
+      {illustration}
 
-  <h2 className="text-xl font-bold text-blue-950 md:text-2xl">
-    چطور می‌توانم به شما کمک کنم؟
-  </h2>
+      <h1 className="text-2xl font-bold text-blue-950 md:text-3xl">سلام!</h1>
 
-  <p className="text-sm leading-6 text-blue-950 md:text-base md:leading-normal">
-    پرسش‌های خود را درباره درس، پیش‌نیازها، برنامه درسی و سایر موارد
-    دانشگاهی بپرسید.
-  </p>
-</div>
+      <h2 className="text-xl font-bold text-blue-950 md:text-2xl">
+        چطور می‌توانم به شما کمک کنم؟
+      </h2>
+
+      <p className="text-sm leading-6 text-blue-950 md:text-base md:leading-normal">
+        پرسش‌های خود را درباره درس، پیش‌نیازها، برنامه درسی و سایر موارد
+        دانشگاهی بپرسید.
+      </p>
+    </div>
   );
 };
 

@@ -15,23 +15,24 @@ const Home = () => {
           <img
             src={textLogo}
             alt="University Text Logo"
-            className="h-32 w-auto object-contain p-3 translate-y-2"
+            className="h-32 w-auto translate-y-2 object-contain p-3"
           />
         </header>
       </div>
 
-      {/* University Assistant */}
-      <div className="flex shrink-0 items-center justify-center">
-        <img
-          src={universityAssistant}
-          alt="University Assistant"
-          className="h-40 w-auto object-contain md:h-64"
-        />
-      </div>
-
       {/* Chat */}
       <div className="min-h-0 flex-1 overflow-hidden">
-        <Thread />
+        <Thread
+          welcomeIllustration={
+            <div className="flex shrink-0 items-center justify-center">
+              <img
+                src={universityAssistant}
+                alt="University Assistant"
+                className="h-40 w-auto object-contain md:h-64"
+              />
+            </div>
+          }
+        />
       </div>
     </div>
   );
