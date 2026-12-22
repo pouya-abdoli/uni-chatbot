@@ -1,10 +1,9 @@
-// TODO add lg:grid-cols-3 for large screens
-
 import CourseCard from "./CourseCard";
 
 const CourseGrid = ({ courses, loading, error }) => {
   return (
-    <section className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <section className="mt-4 grid grid-cols-1 gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+
       {loading && (
         <p className="col-span-full py-10 text-center text-blue-600">
           در حال دریافت اطلاعات...
@@ -28,6 +27,7 @@ const CourseGrid = ({ courses, loading, error }) => {
         courses.map((course) => (
           <CourseCard key={course.code} course={course} />
         ))}
+
     </section>
   );
 };

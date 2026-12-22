@@ -8,19 +8,13 @@ import SemesterSelector from "@/components/curriculum/SemesterSelector";
 import EntryYearSelector from "@/components/curriculum/EntryYearSelector";
 import PrerequisiteBanner from "@/components/curriculum/PrerequisiteBanner";
 
-// Main curriculum chart page component
 const CurriculumChart = () => {
-  // Store courses retrieved from the backend
   const [courses, setCourses] = useState([]);
-
-  // Store the selected semester
   const [semester, setSemester] = useState(1);
 
-  // Handle loading and error states
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch courses whenever the selected semester changes
   useEffect(() => {
     const controller = new AbortController();
 
@@ -44,7 +38,6 @@ const CurriculumChart = () => {
 
     loadCourses();
 
-    // Cancel the request when the semester changes or component unmounts
     return () => controller.abort();
   }, [semester]);
 
@@ -53,24 +46,31 @@ const CurriculumChart = () => {
       dir="rtl"
       className="flex h-full min-h-0 flex-col overflow-y-auto bg-[#f7f9ff] text-blue-950"
     >
-      {/* Main Page Content */}
-      <main className="mx-auto w-full max-w-[1500px] flex-1 px-6 py-6 lg:px-10">
+      <main className="mx-auto w-full max-w-[1500px] flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-10 lg:py-6">
+
         {/* Page Title and Selectors */}
-        <section className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+        <section className="flex flex-col gap-4 sm:gap-5 xl:flex-row xl:items-center xl:justify-between">
+
           {/* Page Heading */}
-          <div className="flex items-center gap-4">
-            <LayoutGrid size={46} className="shrink-0 text-blue-600" />
+          <div className="flex items-center gap-3 sm:gap-4">
+            <LayoutGrid
+              size={32}
+              className="shrink-0 text-blue-600 sm:h-10 sm:w-10 lg:h-[46px] lg:w-[46px]"
+            />
 
             <div className="min-w-0">
-              <h1 className="text-3xl font-black text-blue-950">چارت تحصیلی</h1>
-              <p className="mt-2 text-sm text-blue-900">
+              <h1 className="text-2xl font-black text-blue-950 sm:text-3xl">
+                چارت تحصیلی
+              </h1>
+
+              <p className="mt-1 text-xs text-blue-900 sm:mt-2 sm:text-sm">
                 نمای کلی درس‌ها و واحدهای این نیمسال
               </p>
             </div>
           </div>
 
-          {/* Entry Year and Semester Selectors */}
-          <div className="flex flex-wrap items-center gap-4">
+          {/* Selectors */}
+          <div className="flex items-center gap-2 sm:gap-4">
             <EntryYearSelector />
 
             <SemesterSelector
@@ -80,11 +80,14 @@ const CurriculumChart = () => {
           </div>
         </section>
 
-        {/* Prerequisite Information Banner */}
         <PrerequisiteBanner />
 
-        {/* Course Cards */}
-        <CourseGrid courses={courses} loading={loading} error={error} />
+        <CourseGrid
+          courses={courses}
+          loading={loading}
+          error={error}
+        />
+
       </main>
     </div>
   );
