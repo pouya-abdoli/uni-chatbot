@@ -1,5 +1,6 @@
 import logo from "@/assets/logo-icon.png";
 import textLogo from "@/assets/university-text-logo.png";
+import universityAssistant from "@/assets/university-assistant.png";
 
 import { Thread } from "../components/thread.aui";
 
@@ -17,6 +18,15 @@ const Home = () => {
             className="h-32 w-auto object-contain p-3 translate-y-2"
           />
         </header>
+      </div>
+
+      {/* University Assistant */}
+      <div className="flex shrink-0 items-center justify-center">
+        <img
+          src={universityAssistant}
+          alt="University Assistant"
+          className="h-40 w-auto object-contain md:h-64"
+        />
       </div>
 
       {/* Chat */}
