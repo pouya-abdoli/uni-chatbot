@@ -168,7 +168,11 @@ function Sidebar({
           side={side}
           dir={dir}
           showCloseButton={false}
-          className="w-[220px]! max-w-[85vw]! h-dvh! overflow-y-auto p-0"
+          className="
+            h-dvh! w-[220px]! max-w-[85vw]!
+            gap-0! overflow-hidden p-0!
+            border-0! bg-transparent! shadow-none!
+          "
         >
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
