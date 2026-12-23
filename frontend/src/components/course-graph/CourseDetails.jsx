@@ -4,9 +4,11 @@ import {
   GraduationCap,
   Layers3,
   Lightbulb,
+  Hash,
 } from "lucide-react";
 
 import { courseIcons } from "@/constants/courseIcons";
+import { toPersianDigits } from "@/lib/persian";
 
 // Relation section styles
 const relationStyles = {
@@ -52,7 +54,7 @@ function RelationSection({
         </h3>
 
         <span className="mr-auto rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 sm:text-xs">
-          {courses.length}
+          {toPersianDigits(courses.length)}
         </span>
       </div>
 
@@ -92,19 +94,19 @@ function InfoTile({ icon: Icon, children }) {
     <div
       className="
         flex min-w-0 flex-col items-center justify-center
-        gap-1 rounded-xl bg-slate-50
-        px-1.5 py-3 text-center
+        gap-1 rounded-xl
+        px-1 py-1 text-center
         sm:gap-2 sm:px-2 sm:py-4
       "
     >
       <Icon
         className="
-          size-5 shrink-0 text-blue-700
+          size-4 shrink-0 text-blue-700
           sm:size-7
         "
       />
 
-      <span className="text-[11px] font-bold text-slate-700 sm:text-sm">
+      <span className="break-words text-[10px] font-bold text-slate-700 sm:text-sm">
         {children}
       </span>
     </div>
@@ -187,27 +189,32 @@ export default function CourseDetails({
           >
             {course.title}
           </h2>
-
-          {course.code && (
-            <p className="text-[11px] text-blue-100 sm:text-xs">
-              کد درس: {course.code}
-            </p>
-          )}
         </div>
       </div>
 
-      {/* Course information */}
+      {/* Course information - 4 columns */}
       <div
         className="
-          grid shrink-0 grid-cols-3
-          gap-2 p-3 sm:gap-3 sm:p-5
+          grid shrink-0 grid-cols-4
+          gap-1.5 p-3 sm:gap-3 sm:p-5
         "
       >
-        <InfoTile icon={Layers3}>{course.credits} واحد</InfoTile>
 
-        <InfoTile icon={CalendarDays}>ترم {course.semester}</InfoTile>
+        <InfoTile icon={Layers3}>
+          {toPersianDigits(course.credits)} واحد
+        </InfoTile>
+
+        <InfoTile icon={CalendarDays}>
+          ترم {toPersianDigits(course.semester)}
+        </InfoTile>
 
         <InfoTile icon={GraduationCap}>{course.type || "نامشخص"}</InfoTile>
+
+        <InfoTile icon={Hash}>
+          <span className="block" dir="ltr">
+            {toPersianDigits(course.code)}
+          </span>
+        </InfoTile>
       </div>
 
       {/* Course description */}
