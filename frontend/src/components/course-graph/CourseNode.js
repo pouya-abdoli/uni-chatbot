@@ -17,6 +17,22 @@ export const nodeColors = {
   neutral: "#1E3A5F",
 };
 
+/* -------------------------- Responsive labels ------------------------ */
+
+const MOBILE_BREAKPOINT = 767;
+
+function getLabelHeight(selected = false) {
+  const isMobile = window.matchMedia(
+    `(max-width: ${MOBILE_BREAKPOINT}px)`,
+  ).matches;
+
+  if (isMobile) {
+    return selected ? 26 : 22;
+  }
+
+  return selected ? 36 : 30;
+}
+
 /* ------------------------------------------------------------------ */
 /* Shared geometries (one copy for every node instead of one per node) */
 /* ------------------------------------------------------------------ */
@@ -100,8 +116,7 @@ function getIconTexture(courseCode) {
 
 /* ------------------------------ Labels ------------------------------- */
 
-// Labels are drawn at a fixed on-screen size (in CSS pixels), no matter how far
-// the node is from the camera, so they are always sharp and readable.
+// Labels are drawn at a fixed on-screen size in CSS pixels.
 const LABEL_BASE_HEIGHT = 36;
 const LABEL_FONT_SIZE = 17;
 const LABEL_FONT = `700 ${LABEL_FONT_SIZE}px Vazirmatn, sans-serif`;
@@ -294,14 +309,15 @@ export function createCourseNode(course) {
       opacity: 0,
       depthTest: false,
       depthWrite: false,
-      sizeAttenuation: false, // constant size on screen = always crisp
+      sizeAttenuation: false,
     }),
   );
-  label.center.set(0.5, -0.45); // sits above the node with a small gap
+
+  label.center.set(0.5, -0.45);
   label.position.set(0, 8, 0);
   label.visible = false;
   label.renderOrder = 11;
-  label.raycast = () => {}; // labels never steal hover or clicks from nodes
+  label.raycast = () => {};
   group.add(label);
 
   group.scale.setScalar(0.92);
@@ -313,7 +329,7 @@ export function createCourseNode(course) {
     icon,
     label,
     labelEntry,
-    labelHeightPx: 30,
+    labelHeightPx: getLabelHeight(),
     labelOpacity: 0,
     target: null,
     targetColor: new THREE.Color(nodeColors.neutral),
@@ -327,10 +343,12 @@ export function createCourseNode(course) {
 /* ------------------------- Smooth transitions ------------------------ */
 
 const animatingNodes = new Set();
+const registeredNodes = new Set();
+
 let animationFrame = null;
 
 function stepAnimations() {
-  const k = 0.2; // easing speed per frame
+  const k = 0.2;
 
   for (const group of animatingNodes) {
     const { sphere, glow, icon, target, targetColor } = group.userData;
@@ -350,18 +368,22 @@ function stepAnimations() {
       sphere.material.emissiveIntensity,
       target.emissive,
     );
+
     glow.material.opacity = lerp(glow.material.opacity, target.glow);
     icon.material.opacity = lerp(icon.material.opacity, target.icon);
 
     group.scale.setScalar(lerp(group.scale.x, target.scale));
+
     group.userData.labelHeightPx = lerp(
       group.userData.labelHeightPx,
       target.labelHeightPx,
     );
+
     group.userData.labelOpacity = lerp(
       group.userData.labelOpacity,
       target.label,
     );
+
     applyLabelScale(group);
 
     const settled =
@@ -376,9 +398,11 @@ function stepAnimations() {
       icon.material.opacity = target.icon;
       group.userData.labelHeightPx = target.labelHeightPx;
       group.userData.labelOpacity = target.label;
+
       sphere.material.color.copy(targetColor);
       sphere.material.emissive.copy(targetColor);
       glow.material.color.copy(targetColor);
+
       applyLabelScale(group);
       animatingNodes.delete(group);
     }
@@ -395,6 +419,27 @@ function startAnimations() {
   }
 }
 
+/* -------------------------- Responsive resize ------------------------ */
+
+// Update existing nodes when switching between mobile and desktop.
+const mobileMediaQuery = window.matchMedia(
+  `(max-width: ${MOBILE_BREAKPOINT}px)`,
+);
+
+mobileMediaQuery.addEventListener("change", () => {
+  for (const group of registeredNodes) {
+    const target = group.userData.target;
+
+    if (!target) continue;
+
+    target.labelHeightPx = getLabelHeight(target.keepLabel);
+
+    animatingNodes.add(group);
+  }
+
+  startAnimations();
+});
+
 /**
  * Updates how a node looks.
  *  - selected:     the course the user picked
@@ -407,6 +452,8 @@ export function updateCourseNodeAppearance(
   { selected = false, relationType, hovered = false, dimmed = false } = {},
 ) {
   if (!group?.userData?.sphere) return;
+
+  registeredNodes.add(group);
 
   const related = Boolean(relationType);
 
@@ -428,10 +475,15 @@ export function updateCourseNodeAppearance(
     emissive: selected ? 0.8 : hovered ? 0.4 : 0.35,
     glow: (selected ? 1 : related ? 0.75 : hovered ? 0.65 : 0.55) * fade,
     icon: dimmed ? 0.35 : 1,
+
     // Hovered nodes use the tooltip instead of the 3D label.
     label: (selected || related) && !hovered ? 1 : 0,
+
     scale: selected ? 1.25 : hovered ? 1.18 : related ? 1.08 : 0.92,
-    labelHeightPx: selected ? 36 : 30,
+
+    // Responsive label sizes.
+    labelHeightPx: getLabelHeight(selected),
+
     keepLabel: selected,
   };
 
