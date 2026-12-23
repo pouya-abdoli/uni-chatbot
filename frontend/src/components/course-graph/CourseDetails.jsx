@@ -95,18 +95,18 @@ function InfoTile({ icon: Icon, children }) {
       className="
         flex min-w-0 flex-col items-center justify-center
         gap-1 rounded-xl
-        px-1 text-center
+        px-1 text-center 
         sm:gap-2 sm:px-2
       "
     >
       <Icon
         className="
-          size-4 shrink-0 text-blue-700
+          size-6 shrink-0 text-blue-700
           sm:size-7
         "
       />
 
-      <span className="break-words text-[10px] font-bold text-slate-700 sm:text-sm">
+      <span className="break-words text-[13px] font-bold text-slate-700 sm:text-sm">
         {children}
       </span>
     </div>
