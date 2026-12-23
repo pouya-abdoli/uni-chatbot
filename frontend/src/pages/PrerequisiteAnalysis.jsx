@@ -9,6 +9,7 @@ import CourseGraph from "@/components/course-graph/CourseGraph";
 import CourseGraphControls from "@/components/course-graph/CourseGraphControls";
 import CourseDetails from "@/components/course-graph/CourseDetails";
 
+// Get the ID from either a node object or a primitive ID.
 const getId = (nodeOrId) =>
   typeof nodeOrId === "object" && nodeOrId !== null
     ? String(nodeOrId.id ?? nodeOrId.code)
@@ -26,6 +27,7 @@ const PrerequisiteAnalysis = () => {
 
   const detailsRef = useRef(null);
 
+  // Fetch graph data
   useEffect(() => {
     const controller = new AbortController();
 
@@ -56,6 +58,7 @@ const PrerequisiteAnalysis = () => {
     return () => controller.abort();
   }, []);
 
+  // Create a lookup map for courses
   const coursesByCode = useMemo(
     () =>
       new Map(
@@ -67,11 +70,13 @@ const PrerequisiteAnalysis = () => {
     [graphData.nodes],
   );
 
+  // Get the currently selected course
   const selectedCourse =
     selectedCourseCode == null
       ? null
       : coursesByCode.get(String(selectedCourseCode));
 
+  // Calculate course relationships
   const { prerequisites, corequisites, dependentCourses } = useMemo(() => {
     const prerequisiteCodes = new Set();
     const corequisiteCodes = new Set();
@@ -83,14 +88,17 @@ const PrerequisiteAnalysis = () => {
       const source = getId(link.source);
       const target = getId(link.target);
 
+      // Prerequisites
       if (link.type === "prereq" && target === selected) {
         prerequisiteCodes.add(source);
       }
 
+      // Dependent courses
       if (link.type === "prereq" && source === selected) {
         dependentCodes.add(target);
       }
 
+      // Corequisites
       if (
         link.type === "coreq" &&
         (source === selected || target === selected)
@@ -114,10 +122,11 @@ const PrerequisiteAnalysis = () => {
     };
   }, [coursesByCode, graphData.links, selectedCourseCode]);
 
-  // Scroll to course details on mobile only.
+  // Select a course
   const handleSelectCourse = (code) => {
     setSelectedCourseCode(code);
 
+    // Scroll to details on mobile and tablet
     if (code != null && window.innerWidth < 1280) {
       requestAnimationFrame(() => {
         detailsRef.current?.scrollIntoView({
@@ -131,7 +140,11 @@ const PrerequisiteAnalysis = () => {
   return (
     <div
       dir="rtl"
-      className="flex h-full min-h-0 flex-col overflow-y-auto text-[#142b59] xl:overflow-hidden"
+      className="
+        flex h-full min-h-0 flex-col
+        overflow-y-auto text-[#142b59]
+        xl:overflow-hidden
+      "
     >
       <main
         className="
@@ -157,7 +170,12 @@ const PrerequisiteAnalysis = () => {
             />
 
             <div className="min-w-0">
-              <h1 className="text-xl font-black leading-tight text-[#10285a] sm:text-2xl lg:text-3xl">
+              <h1
+                className="
+                  text-xl font-black leading-tight text-[#10285a]
+                  sm:text-2xl lg:text-3xl
+                "
+              >
                 بررسی پیش‌نیاز و هم‌نیاز
               </h1>
 
@@ -167,7 +185,7 @@ const PrerequisiteAnalysis = () => {
             </div>
           </div>
 
-          {/* Search */}
+          {/* Course search */}
           {!loading && !error && (
             <CourseGraphControls
               courses={graphData.nodes}
@@ -177,28 +195,46 @@ const PrerequisiteAnalysis = () => {
           )}
         </header>
 
-        {/* Loading */}
+        {/* Loading state */}
         {loading && (
-          <div className="rounded-2xl border border-blue-100 bg-white px-4 py-16 text-center text-sm text-slate-500">
+          <div
+            className="
+              rounded-2xl border border-blue-100
+              bg-white px-4 py-16
+              text-center text-sm text-slate-500
+            "
+          >
             در حال دریافت اطلاعات درس‌ها...
           </div>
         )}
 
-        {/* Error */}
+        {/* Error state */}
         {error && (
-          <div className="rounded-2xl border border-rose-200 bg-white px-4 py-8 text-center text-sm text-rose-600">
+          <div
+            className="
+              rounded-2xl border border-rose-200
+              bg-white px-4 py-8
+              text-center text-sm text-rose-600
+            "
+          >
             دریافت اطلاعات نمودار با خطا مواجه شد: {error}
           </div>
         )}
 
-        {/* Empty graph */}
+        {/* Empty state */}
         {!loading && !error && graphData.nodes.length === 0 && (
-          <div className="rounded-2xl border border-blue-100 bg-white px-4 py-16 text-center text-sm text-slate-500">
+          <div
+            className="
+              rounded-2xl border border-blue-100
+              bg-white px-4 py-16
+              text-center text-sm text-slate-500
+            "
+          >
             هیچ درسی برای نمایش پیدا نشد.
           </div>
         )}
 
-        {/* Graph and details */}
+        {/* Course details and graph */}
         {!loading && !error && graphData.nodes.length > 0 && (
           <section
             className="
@@ -207,10 +243,13 @@ const PrerequisiteAnalysis = () => {
               xl:grid-cols-[minmax(320px,0.94fr)_minmax(0,1.66fr)]
             "
           >
-            {/* Course details */}
+            {/* 1. Course details */}
             <div
               ref={detailsRef}
-              className="order-2 min-w-0 scroll-mt-4 xl:order-1 xl:min-h-0"
+              className="
+                order-1 min-w-0 scroll-mt-4
+                xl:min-h-0
+              "
             >
               {selectedCourse ? (
                 <CourseDetails
@@ -224,8 +263,8 @@ const PrerequisiteAnalysis = () => {
                 <div
                   className="
                     flex flex-col items-center justify-center
-                    rounded-2xl border border-blue-100 bg-white
-                    p-4 text-center shadow-sm
+                    rounded-2xl border border-blue-100
+                    bg-white p-4 text-center shadow-sm
                     sm:p-6
                     xl:h-full xl:rounded-[24px]
                   "
@@ -233,7 +272,11 @@ const PrerequisiteAnalysis = () => {
                   <img
                     src={prerequisitesIllustration}
                     alt="بررسی پیش‌نیازها و هم‌نیازهای دروس"
-                    className="mb-3 w-full max-w-[160px] object-contain sm:max-w-[220px] xl:max-w-[340px]"
+                    className="
+                      mb-3 w-full max-w-[160px] object-contain
+                      sm:max-w-[220px]
+                      xl:max-w-[340px]
+                    "
                   />
 
                   <p className="text-xs leading-6 text-slate-500 sm:text-sm">
@@ -242,12 +285,13 @@ const PrerequisiteAnalysis = () => {
                 </div>
               )}
             </div>
-            {/* Graph: first on mobile, second on desktop */}
+
+            {/* 2. Course graph */}
             <div
               className="
-                order-1 h-[420px] min-h-0 min-w-0
+                order-2 h-[420px] min-h-0 min-w-0
                 sm:h-[500px]
-                xl:order-2 xl:h-full
+                xl:h-full
               "
             >
               <CourseGraph
@@ -257,7 +301,6 @@ const PrerequisiteAnalysis = () => {
                 onClearSelection={() => setSelectedCourseCode(null)}
               />
             </div>
-
           </section>
         )}
       </main>
