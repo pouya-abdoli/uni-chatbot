@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router";
-import { BookOpen, GitFork } from "lucide-react";
+import { GitFork } from "lucide-react";
 
-import { courseIcons } from "@/constants/courseIcons";
 import Card from "./Card";
 import { toPersianDigits } from "@/lib/persian";
 
@@ -21,7 +20,11 @@ function RelationSection({
       ? "text-emerald-800"
       : "text-blue-800";
 
-  const dot = prereq ? "bg-red-600" : coreq ? "bg-emerald-600" : "bg-blue-600";
+  const dot = prereq
+    ? "bg-red-600"
+    : coreq
+      ? "bg-emerald-600"
+      : "bg-blue-600";
 
   const chip = prereq
     ? "bg-[#fff1f2] text-[#9f1239] hover:bg-[#ffe4e6]"
@@ -30,32 +33,34 @@ function RelationSection({
       : "bg-[#eff6ff] text-[#1d4ed8] hover:bg-[#dbeafe]";
 
   return (
-    <section className="border-t border-[#edf0f8] px-5 py-4">
-      <div className="mb-3 flex items-center gap-2">
-        <span className={`size-[10px] rounded-full ${dot}`} />
+    <section className="border-t border-[#edf0f8] px-1 py-3 sm:px-3 sm:py-4">
+      <div className="mb-2 flex items-center gap-2 sm:mb-3">
+        <span className={`size-2 shrink-0 rounded-full sm:size-[10px] ${dot}`} />
 
-        <h3 className={`text-base font-black ${titleColor}`}>{title}</h3>
+        <h3 className={`text-sm font-black sm:text-base ${titleColor}`}>
+          {title}
+        </h3>
       </div>
 
       {courses.length ? (
-        <div className="flex flex-wrap gap-2">
-          {courses.map((item) => {
-            const Icon = courseIcons[String(item.code)] || BookOpen;
-
-            return (
-              <button
-                key={item.code}
-                type="button"
-                onClick={() => onSelectCourse(String(item.code))}
-                className={`inline-flex max-w-full items-center gap-2 rounded-full px-3 py-2 text-right text-xs font-bold transition-colors ${chip}`}
-              >
-                <span className="truncate">{toPersianDigits(item.title)}</span>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {courses.map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              onClick={() => onSelectCourse(String(item.code))}
+              className={`inline-flex max-w-full items-center rounded-full px-2.5 py-1.5 text-right text-xs font-bold transition-colors sm:px-3 sm:py-2 ${chip}`}
+            >
+              <span className="break-words">
+                {toPersianDigits(item.title)}
+              </span>
+            </button>
+          ))}
         </div>
       ) : (
-        <p className="text-sm leading-7 text-slate-400">{emptyText}</p>
+        <p className="text-xs leading-6 text-slate-400 sm:text-sm sm:leading-7">
+          {emptyText}
+        </p>
       )}
     </section>
   );

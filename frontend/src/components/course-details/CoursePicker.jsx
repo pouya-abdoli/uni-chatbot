@@ -3,8 +3,6 @@ import { ChevronDown, Search, X } from "lucide-react";
 
 import { toPersianDigits } from "@/lib/persian";
 
-// Normalize Persian digits to ASCII, convert ZWNJ to space,
-// collapse whitespace, and trim so queries match regardless of how they're typed.
 const normalize = (text) =>
   text
     .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
@@ -37,17 +35,17 @@ const CoursePicker = ({
 
   return (
     <div
-      className={`relative w-full ${large ? "max-w-xl" : "md:w-90"}`}
+      className={`relative w-full ${large ? "max-w-xl" : "md:w-80 lg:w-90"}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
       <div
-        className={`flex items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4 ${
-          large ? "h-13 px-6" : "h-11"
+        className={`flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-3 sm:gap-3 sm:rounded-2xl sm:px-4 ${
+          large ? "h-11 sm:h-13" : "h-10 sm:h-11"
         }`}
       >
-        <Search className="shrink-0 text-brand text-[#243b72]" size={25} />
+        <Search className="size-5 shrink-0 text-brand sm:size-6" />
 
         <input
           dir="rtl"
@@ -60,15 +58,14 @@ const CoursePicker = ({
           onClick={() => setOpen(true)}
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
+
             if (event.key === "Enter" && open && matches[0]) {
               choose(matches[0].code);
             }
           }}
           placeholder="نام یا کد درس را جست‌وجو کنید"
           aria-label="انتخاب درس"
-          className={`min-w-0 flex-1 bg-transparent font-bold text-navy outline-none ${
-            large ? "text-base md:text-base" : "text-sm"
-          }`}
+          className="min-w-0 flex-1 bg-transparent text-xs font-bold text-navy outline-none sm:text-sm"
         />
 
         {query ? (
@@ -77,7 +74,7 @@ const CoursePicker = ({
             onClick={() => setQuery("")}
             aria-label="پاک کردن جستجو"
           >
-            <X size={18} />
+            <X className="size-4 sm:size-[18px]" />
           </button>
         ) : (
           !large && (
@@ -88,7 +85,7 @@ const CoursePicker = ({
               className="shrink-0"
             >
               <ChevronDown
-                className={`size-5 text-brand transition-transform duration-200 ${
+                className={`size-4 text-brand transition-transform sm:size-5 ${
                   open ? "rotate-180" : ""
                 }`}
               />
@@ -99,25 +96,21 @@ const CoursePicker = ({
 
       {/* Search results */}
       {open && (!large || query.trim()) && (
-        <ul
-          className={`absolute inset-x-0 top-[calc(100%+8px)] z-40 overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl ${
-            large ? "max-h-[240px]" : "max-h-[360px]"
-          }`}
-        >
+        <ul className="absolute inset-x-0 top-[calc(100%+8px)] z-40 max-h-[220px] overflow-y-auto rounded-xl border border-blue-100 bg-white p-1 shadow-xl sm:max-h-[360px] sm:rounded-2xl sm:p-1.5">
           {matches.length > 0 ? (
             matches.map((course) => (
               <li key={course.code}>
                 <button
                   type="button"
                   onClick={() => choose(course.code)}
-                  className="w-full rounded-xl px-3 py-3 text-right text-sm font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50"
+                  className="w-full rounded-lg px-2.5 py-2 text-right text-xs font-semibold text-navy hover:bg-blue-50 focus:bg-blue-50 sm:rounded-xl sm:px-3 sm:py-3 sm:text-sm"
                 >
                   {toPersianDigits(course.title)}
                 </button>
               </li>
             ))
           ) : (
-            <li className="px-3 py-3 text-center text-sm text-slate-400">
+            <li className="px-3 py-3 text-center text-xs text-slate-400 sm:text-sm">
               درسی پیدا نشد.
             </li>
           )}
@@ -126,12 +119,12 @@ const CoursePicker = ({
 
       {/* Suggested courses */}
       {large && suggestions.length > 0 && !query.trim() && (
-        <div className="mt-7">
-          <p className="mb-4 text-center text-sm font-semibold text-slate-500">
+        <div className="mt-4 sm:mt-7">
+          <p className="mb-3 text-center text-xs font-semibold text-slate-500 sm:mb-4 sm:text-sm">
             پیشنهاد برای شروع
           </p>
 
-          <div className="flex flex-wrap justify-center gap-2.5">
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2.5">
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
@@ -146,7 +139,7 @@ const CoursePicker = ({
                     choose(selectedCourse.code);
                   }
                 }}
-                className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-800 transition-colors hover:border-blue-200 hover:bg-blue-100"
+                className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 transition-colors hover:border-blue-200 hover:bg-blue-100 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 {toPersianDigits(suggestion)}
               </button>

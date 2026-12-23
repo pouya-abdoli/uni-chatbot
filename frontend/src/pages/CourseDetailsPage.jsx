@@ -40,22 +40,22 @@ const CourseDetailsPage = () => {
   };
 
   return (
-    <div dir="rtl" className="h-full overflow-y-auto  text-navy">
-      <main className="mx-auto w-full max-w-[1500px] space-y-5 px-6 py-6 lg:px-10">
+    <div dir="rtl" className="h-full overflow-y-auto text-navy">
+      <main className="mx-auto w-full max-w-[1500px] space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6 lg:px-10">
         {/* Page header */}
-        <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <BookOpenText size={46} className="shrink-0 text-brand" />
+        <header className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <BookOpenText className="size-8 shrink-0 text-brand sm:size-11" />
 
             <div>
-              <h1 className="text-3xl font-black">جزئیات درس</h1>
-              <p className="mt-2 text-slate-500 text-sm">
+              <h1 className="text-xl font-black sm:text-3xl">جزئیات درس</h1>
+
+              <p className="mt-1 text-xs text-slate-500 sm:mt-2 sm:text-sm">
                 واحد، پیش‌نیازها، اساتید و جایگاه درس در چارت
               </p>
             </div>
           </div>
 
-          {/* Compact search after course selection */}
           {code && (
             <CoursePicker
               courses={list.data?.nodes ?? []}
@@ -64,36 +64,32 @@ const CourseDetailsPage = () => {
           )}
         </header>
 
-        {/* Course list error */}
         {list.error && (
-          <p role="alert" className="text-rose-700">
+          <p role="alert" className="text-sm text-rose-700">
             فهرست درس‌ها دریافت نشد. اجرای سرور را بررسی کنید.
           </p>
         )}
 
         {/* Empty state */}
         {!code && (
-          <section className="flex min-h-[650px] flex-col items-center rounded-3xl border border-blue-100 bg-white px-5 pb-10 pt-5 shadow-sm sm:px-8 lg:pt-7">
-            {/* Illustration */}
+          <section className="flex min-h-[420px] flex-col items-center rounded-2xl border border-blue-100 bg-white px-4 pb-6 pt-3 shadow-sm sm:min-h-[550px] sm:rounded-3xl sm:px-8 sm:pb-10 lg:min-h-[650px]">
             <img
               src={courseSelectionIllustration}
               alt="کلاه فارغ‌التحصیلی و نمادهای آموزشی"
-              className="w-full max-w-[390px] object-contain -mt-5"
+              className="-mt-2 w-full max-w-[240px] object-contain sm:max-w-[390px]"
             />
 
-            {/* Heading and description */}
-            <div className="mb-5 -mt-10 max-w-3xl text-center">
-              <h2 className="text-2xl font-black text-navy sm:text-3xl">
+            <div className="-mt-3 mb-4 max-w-3xl text-center sm:-mt-10 sm:mb-5">
+              <h2 className="text-lg font-black text-navy sm:text-3xl">
                 کدام درس را می‌خواهید ببینید؟
               </h2>
 
-              <p className="mt-3 text-sm leading-8 text-slate-500 sm:text-base">
+              <p className="mt-2 text-xs leading-6 text-slate-500 sm:mt-3 sm:text-base sm:leading-8">
                 نام یا کد درس را جست‌وجو کنید یا یکی از درس‌های زیر را انتخاب
                 کنید.
               </p>
             </div>
 
-            {/* Search and suggested courses */}
             <CoursePicker
               courses={list.data?.nodes ?? []}
               onSelect={handleSelectCourse}
@@ -110,9 +106,9 @@ const CourseDetailsPage = () => {
           </p>
         )}
 
-        {/* Course details error */}
+        {/* Error state */}
         {code && error && (
-          <p role="alert" className="text-rose-700">
+          <p role="alert" className="text-sm text-rose-700">
             اطلاعات درس دریافت نشد. اجرای سرور و کد درس را بررسی کنید.
           </p>
         )}
@@ -122,10 +118,10 @@ const CourseDetailsPage = () => {
           <>
             <CourseHero course={course} />
 
-            <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="grid min-w-0 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
               <CourseDescription course={course} />
 
-              <aside className="space-y-5">
+              <aside className="grid min-w-0 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-1">
                 <CoursePath
                   prerequisites={course.prerequisites}
                   requiredBy={course.required_by}

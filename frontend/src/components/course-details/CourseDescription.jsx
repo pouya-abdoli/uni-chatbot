@@ -11,12 +11,19 @@ const CourseDescription = ({ course }) => {
     <Card icon={FileText} title="شرح درس" className="lg:p-8">
       {outline && (
         <>
-          <p className="leading-9 text-slate-600">{outline.summary}</p>
+          <p className="text-sm leading-7 text-slate-600 sm:text-base sm:leading-9">
+            {outline.summary}
+          </p>
+
           <TopicGrid topics={outline.topics} />
-          <h3 className="mt-7 mb-3 text-lg font-extrabold text-navy">
+
+          <h3 className="mb-2 mt-5 text-base font-extrabold text-navy sm:mb-3 sm:mt-7 sm:text-lg">
             در پایان این درس می‌توانید
           </h3>
-          <p className="leading-9 text-slate-600">{outline.outcome}</p>
+
+          <p className="text-sm leading-7 text-slate-600 sm:text-base sm:leading-9">
+            {outline.outcome}
+          </p>
         </>
       )}
 

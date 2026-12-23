@@ -2,7 +2,6 @@ import { useAui } from "@assistant-ui/react";
 import { useNavigate } from "react-router";
 import { MessageCircle } from "lucide-react";
 
-// Sends a question to the chat and opens the chat page.
 const AskAssistantButton = ({ courseTitle }) => {
   const aui = useAui();
   const navigate = useNavigate();
@@ -16,9 +15,9 @@ const AskAssistantButton = ({ courseTitle }) => {
     <button
       type="button"
       onClick={ask}
-      className="mt-6 flex items-center gap-2 rounded-2xl bg-brand px-6 py-3 font-bold text-white hover:bg-blue-800"
+      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-800 sm:mt-6 sm:w-fit sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
     >
-      <MessageCircle className="size-5" />
+      <MessageCircle className="size-4 shrink-0 sm:size-5" />
       پرسیدن از دستیار درباره این درس
     </button>
   );

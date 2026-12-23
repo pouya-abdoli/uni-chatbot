@@ -32,30 +32,37 @@ const CourseHero = ({ course }) => {
   return (
     <section
       dir="rtl"
-      className="rounded-3xl bg-linear-to-br from-[#2a6bc8] to-[#073d8f] p-6 text-white lg:px-10"
+      className="rounded-2xl bg-linear-to-br from-[#2a6bc8] to-[#073d8f] p-4 text-white sm:rounded-3xl sm:p-6 lg:px-10"
     >
-      <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+      <div className="flex flex-col gap-5 sm:gap-6 xl:flex-row xl:items-center xl:justify-between">
         {/* Course title */}
-        <div className="flex items-center gap-4 shrink-0">
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
-            <Icon className="size-12" />
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4 xl:shrink-0">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 sm:size-16 sm:rounded-2xl">
+            {Icon && <Icon className="size-8 sm:size-12" />}
           </div>
 
-          <div>
-            <h2 className="text-2xl font-black">{course.title}</h2>
-          </div>
+          <h2 className="text-lg font-black sm:text-2xl">
+            {course.title}
+          </h2>
         </div>
 
         {/* Course information */}
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4 xl:flex xl:items-center xl:gap-15">
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 xl:flex xl:items-center xl:gap-8">
           {facts.map(({ label, value, icon: FactIcon }) => (
-            <div key={label} className="flex items-center gap-3">
-              <FactIcon className="size-6 shrink-0 text-blue-100" />
+            <div
+              key={label}
+              className="flex min-w-0 items-center gap-2 sm:gap-3"
+            >
+              <FactIcon className="size-4 shrink-0 text-blue-100 sm:size-6" />
 
-              <div className="flex flex-col items-center justify-center text-center">
-                <dt className="text-xs text-blue-200">{label}</dt>
+              <div className="flex min-w-0 flex-col items-start justify-center">
+                <dt className="text-[10px] text-blue-200 sm:text-xs">
+                  {label}
+                </dt>
 
-                <dd className="mt-1 whitespace-nowrap font-bold">{value}</dd>
+                <dd className="mt-1 text-xs font-bold sm:text-base">
+                  {value}
+                </dd>
               </div>
             </div>
           ))}
