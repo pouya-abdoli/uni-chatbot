@@ -47,15 +47,15 @@ const CourseHero = ({ course }) => {
         </div>
 
         {/* Course information */}
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 xl:flex xl:items-center xl:gap-8">
+        <dl className="grid grid-cols-4 gap-2 sm:gap-4 xl:flex xl:items-center xl:gap-8">
           {facts.map(({ label, value, icon: FactIcon }) => (
             <div
               key={label}
-              className="flex min-w-0 items-center gap-2 sm:gap-3"
+              className="flex min-w-0 flex-col items-center gap-2 text-center xl:flex-row xl:gap-3"
             >
               <FactIcon className="size-4 shrink-0 text-blue-100 sm:size-6" />
 
-              <div className="flex min-w-0 flex-col items-start justify-center">
+              <div className="flex min-w-0 flex-col items-center justify-center text-center">
                 <dt className="text-[10px] text-blue-200 sm:text-xs">
                   {label}
                 </dt>
