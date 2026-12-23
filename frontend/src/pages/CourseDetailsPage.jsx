@@ -56,6 +56,7 @@ const CourseDetailsPage = () => {
             </div>
           </div>
 
+          {/* Compact search after course selection */}
           {code && (
             <CoursePicker
               courses={list.data?.nodes ?? []}
@@ -64,6 +65,7 @@ const CourseDetailsPage = () => {
           )}
         </header>
 
+        {/* Course list error */}
         {list.error && (
           <p role="alert" className="text-sm text-rose-700">
             فهرست درس‌ها دریافت نشد. اجرای سرور را بررسی کنید.
@@ -73,12 +75,14 @@ const CourseDetailsPage = () => {
         {/* Empty state */}
         {!code && (
           <section className="flex min-h-[420px] flex-col items-center rounded-2xl border border-blue-100 bg-white px-4 pb-6 pt-3 shadow-sm sm:min-h-[550px] sm:rounded-3xl sm:px-8 sm:pb-10 lg:min-h-[650px]">
+            {/* Illustration */}
             <img
               src={courseSelectionIllustration}
               alt="کلاه فارغ‌التحصیلی و نمادهای آموزشی"
               className="-mt-2 w-full max-w-[240px] object-contain sm:max-w-[390px]"
             />
 
+            {/* Heading and description */}
             <div className="-mt-3 mb-4 max-w-3xl text-center sm:-mt-10 sm:mb-5">
               <h2 className="text-lg font-black text-navy sm:text-3xl">
                 کدام درس را می‌خواهید ببینید؟
@@ -90,6 +94,7 @@ const CourseDetailsPage = () => {
               </p>
             </div>
 
+            {/* Search and suggested courses */}
             <CoursePicker
               courses={list.data?.nodes ?? []}
               onSelect={handleSelectCourse}
@@ -119,9 +124,13 @@ const CourseDetailsPage = () => {
             <CourseHero course={course} />
 
             <div className="grid min-w-0 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-              <CourseDescription course={course} />
+              {/* Course description */}
+              <div className="order-2 min-w-0 xl:order-1">
+                <CourseDescription course={course} />
+              </div>
 
-              <aside className="grid min-w-0 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-1">
+              {/* Course path and instructors */}
+              <aside className="order-1 grid min-w-0 gap-4 sm:gap-5 md:grid-cols-2 xl:order-2 xl:grid-cols-1">
                 <CoursePath
                   prerequisites={course.prerequisites}
                   requiredBy={course.required_by}
