@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
@@ -288,7 +287,13 @@ export default function CourseGraph({
   return (
     <section
       ref={panelRef}
-      className="course-graph-panel relative h-full min-h-0 min-w-0 overflow-hidden rounded-[24px] border border-[#263653] shadow-[0_12px_50px_rgba(2,8,23,0.3)]"
+      className="
+    course-graph-panel relative
+    h-full min-h-0 min-w-0 overflow-hidden
+    rounded-2xl border border-[#263653]
+    shadow-[0_12px_50px_rgba(2,8,23,0.3)]
+    sm:rounded-[24px]
+  "
       style={{ background: "#050b1b" }}
     >
       <style>{`
@@ -339,10 +344,7 @@ export default function CourseGraph({
         }
       `}</style>
 
-      <div
-        ref={containerRef}
-        className="graph-canvas relative h-full w-full"
-      >
+      <div ref={containerRef} className="graph-canvas relative h-full w-full">
         <ForceGraph3D
           ref={graphRef}
           graphData={visibleGraphData}
@@ -388,7 +390,14 @@ export default function CourseGraph({
         {!selected && (
           <p
             dir="rtl"
-            className="graph-glass pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs text-[#9fb3d9]"
+            className="
+      graph-glass pointer-events-none
+      absolute bottom-14 left-1/2 z-10
+      w-max max-w-[75%] -translate-x-1/2
+      rounded-full px-3 py-1.5
+      text-center text-[10px] text-[#9fb3d9]
+      sm:bottom-20 sm:px-4 sm:text-xs
+    "
           >
             روی یک درس کلیک کنید تا پیش‌نیازها و هم‌نیازهایش را ببینید
           </p>

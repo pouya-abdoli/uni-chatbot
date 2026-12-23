@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GitFork } from "lucide-react";
+
 import { fetchCourseGraph } from "@/services/api";
+
 import prerequisitesIllustration from "@/assets/prerequisites-illustration.png";
+
 import CourseGraph from "@/components/course-graph/CourseGraph";
 import CourseGraphControls from "@/components/course-graph/CourseGraphControls";
 import CourseDetails from "@/components/course-graph/CourseDetails";
@@ -12,10 +15,16 @@ const getId = (nodeOrId) =>
     : String(nodeOrId);
 
 const PrerequisiteAnalysis = () => {
-  const [graphData, setGraphData] = useState({ nodes: [], links: [] });
+  const [graphData, setGraphData] = useState({
+    nodes: [],
+    links: [],
+  });
+
   const [selectedCourseCode, setSelectedCourseCode] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const detailsRef = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -26,18 +35,24 @@ const PrerequisiteAnalysis = () => {
 
       try {
         const data = await fetchCourseGraph(controller.signal);
-        const nodes = Array.isArray(data.nodes) ? data.nodes : [];
-        const links = Array.isArray(data.links) ? data.links : [];
 
-        setGraphData({ nodes, links });
+        setGraphData({
+          nodes: Array.isArray(data.nodes) ? data.nodes : [],
+          links: Array.isArray(data.links) ? data.links : [],
+        });
       } catch (requestError) {
-        if (!controller.signal.aborted) setError(requestError.message);
+        if (!controller.signal.aborted) {
+          setError(requestError.message);
+        }
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     loadGraph();
+
     return () => controller.abort();
   }, []);
 
@@ -52,36 +67,35 @@ const PrerequisiteAnalysis = () => {
     [graphData.nodes],
   );
 
-  const selectedCourse = coursesByCode.get(String(selectedCourseCode));
+  const selectedCourse =
+    selectedCourseCode == null
+      ? null
+      : coursesByCode.get(String(selectedCourseCode));
 
   const { prerequisites, corequisites, dependentCourses } = useMemo(() => {
     const prerequisiteCodes = new Set();
     const corequisiteCodes = new Set();
     const dependentCodes = new Set();
 
+    const selected = String(selectedCourseCode);
+
     for (const link of graphData.links) {
       const source = getId(link.source);
       const target = getId(link.target);
 
-      // Prerequisite arrows point from the required course to the selected course.
-      if (link.type === "prereq" && target === String(selectedCourseCode)) {
+      if (link.type === "prereq" && target === selected) {
         prerequisiteCodes.add(source);
       }
 
-      // Find courses that depend on the selected course.
-      if (link.type === "prereq" && source === String(selectedCourseCode)) {
+      if (link.type === "prereq" && source === selected) {
         dependentCodes.add(target);
       }
 
-      // Co-requisites are mutual, so either edge direction is accepted.
       if (
         link.type === "coreq" &&
-        (source === String(selectedCourseCode) ||
-          target === String(selectedCourseCode))
+        (source === selected || target === selected)
       ) {
-        corequisiteCodes.add(
-          source === String(selectedCourseCode) ? target : source,
-        );
+        corequisiteCodes.add(source === selected ? target : source);
       }
     }
 
@@ -100,91 +114,150 @@ const PrerequisiteAnalysis = () => {
     };
   }, [coursesByCode, graphData.links, selectedCourseCode]);
 
+  // Scroll to course details on mobile only.
+  const handleSelectCourse = (code) => {
+    setSelectedCourseCode(code);
+
+    if (code != null && window.innerWidth < 1280) {
+      requestAnimationFrame(() => {
+        detailsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+  };
+
   return (
     <div
       dir="rtl"
-      className="flex h-full min-h-0 flex-col overflow-y-auto bg-[# text-[#142b59] lg:overflow-hidden"
+      className="flex h-full min-h-0 flex-col overflow-y-auto text-[#142b59] xl:overflow-hidden"
     >
-      <main className="mx-auto flex w-full max-w-[1700px] min-h-0 flex-1 flex-col px-5 py-7 sm:px-7 lg:px-9">
-        {/* Heading on the right, search on the left — matching the reference layout. */}
-        <header className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="shrink-0 text-blue-600">
-              <GitFork size={46} strokeWidth={2.1} />
-            </div>
+      <main
+        className="
+          mx-auto flex w-full max-w-[1700px] flex-1 flex-col
+          px-3 py-4
+          sm:px-6 sm:py-6
+          lg:px-9
+          xl:min-h-0
+        "
+      >
+        {/* Header */}
+        <header
+          className="
+            mb-4 flex shrink-0 flex-col gap-4
+            sm:mb-6
+            lg:flex-row lg:items-center lg:justify-between
+          "
+        >
+          <div className="flex items-center gap-3 sm:gap-4">
+            <GitFork
+              className="size-8 shrink-0 text-blue-600 sm:size-11"
+              strokeWidth={2.1}
+            />
+
             <div className="min-w-0">
-              <h1 className="text-[25px] font-black leading-tight text-[#10285a] sm:text-[30px]">
+              <h1 className="text-xl font-black leading-tight text-[#10285a] sm:text-2xl lg:text-3xl">
                 بررسی پیش‌نیاز و هم‌نیاز
               </h1>
-              <p className="mt-2 text-sm leading-7 text-[#52658d] sm:text-sm">
+
+              <p className="mt-1 text-xs leading-6 text-[#52658d] sm:text-sm">
                 مشاهده پیش‌نیازها و هم‌نیازهای هر درس به‌صورت گرافیکی و تعاملی
               </p>
             </div>
           </div>
 
+          {/* Search */}
           {!loading && !error && (
-            <div className="flex items-center gap-3">
-              <CourseGraphControls
-                courses={graphData.nodes}
-                selectedCourseCode={selectedCourseCode}
-                onSelectCourse={setSelectedCourseCode}
-              />
-            </div>
+            <CourseGraphControls
+              courses={graphData.nodes}
+              selectedCourseCode={selectedCourseCode}
+              onSelectCourse={handleSelectCourse}
+            />
           )}
         </header>
 
+        {/* Loading */}
         {loading && (
-          <div className="rounded-[24px] border border-[#e5ebfa] bg-white px-6 py-24 text-center text-sm font-medium text-[#687a9e] shadow-[0_5px_18px_rgba(37,99,235,0.06)]">
+          <div className="rounded-2xl border border-blue-100 bg-white px-4 py-16 text-center text-sm text-slate-500">
             در حال دریافت اطلاعات درس‌ها...
           </div>
         )}
 
+        {/* Error */}
         {error && (
-          <div className="rounded-[24px] border border-rose-200 bg-white px-6 py-10 text-center text-sm leading-7 text-rose-600 shadow-[0_5px_18px_rgba(37,99,235,0.06)]">
+          <div className="rounded-2xl border border-rose-200 bg-white px-4 py-8 text-center text-sm text-rose-600">
             دریافت اطلاعات نمودار با خطا مواجه شد: {error}
-            <p className="mt-2 text-xs text-rose-400">
-              مطمئن شوید بک‌اند اجرا است و مسیر ‎/course-graph‎ در دسترس است.
-            </p>
           </div>
         )}
 
+        {/* Empty graph */}
         {!loading && !error && graphData.nodes.length === 0 && (
-          <div className="rounded-[24px] border border-[#e5ebfa] bg-white px-6 py-24 text-center text-sm text-[#687a9e] shadow-[0_5px_18px_rgba(37,99,235,0.06)]">
+          <div className="rounded-2xl border border-blue-100 bg-white px-4 py-16 text-center text-sm text-slate-500">
             هیچ درسی برای نمایش پیدا نشد.
           </div>
         )}
 
+        {/* Graph and details */}
         {!loading && !error && graphData.nodes.length > 0 && (
-          <section className="grid min-h-0 flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(360px,0.94fr)_minmax(0,1.66fr)]">
-            {/* In RTL grid, the first column is on the right: course details. */}
-            {selectedCourse ? (
-              <CourseDetails
-                course={selectedCourse}
-                prerequisites={prerequisites}
-                corequisites={corequisites}
-                dependentCourses={dependentCourses}
-                onSelectCourse={setSelectedCourseCode}
-              />
-            ) : (
-              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-[24px] border border-[#e5ebfa] bg-white shadow-[0_5px_18px_rgba(37,99,235,0.06)]">
-                <img
-                  src={prerequisitesIllustration}
-                  alt="بررسی پیش‌نیازها و هم‌نیازهای دروس"
-                  className="mb-5 w-full max-w-[340px] object-contain"
+          <section
+            className="
+              flex flex-col gap-4
+              xl:grid xl:min-h-0 xl:flex-1
+              xl:grid-cols-[minmax(320px,0.94fr)_minmax(0,1.66fr)]
+            "
+          >
+            {/* Course details */}
+            <div
+              ref={detailsRef}
+              className="order-2 min-w-0 scroll-mt-4 xl:order-1 xl:min-h-0"
+            >
+              {selectedCourse ? (
+                <CourseDetails
+                  course={selectedCourse}
+                  prerequisites={prerequisites}
+                  corequisites={corequisites}
+                  dependentCourses={dependentCourses}
+                  onSelectCourse={handleSelectCourse}
                 />
+              ) : (
+                <div
+                  className="
+                    flex flex-col items-center justify-center
+                    rounded-2xl border border-blue-100 bg-white
+                    p-4 text-center shadow-sm
+                    sm:p-6
+                    xl:h-full xl:rounded-[24px]
+                  "
+                >
+                  <img
+                    src={prerequisitesIllustration}
+                    alt="بررسی پیش‌نیازها و هم‌نیازهای دروس"
+                    className="mb-3 w-full max-w-[160px] object-contain sm:max-w-[220px] xl:max-w-[340px]"
+                  />
 
-                <p className="text-sm font-medium leading-7 text-[#687a9e]">
-                  برای مشاهده اطلاعات، یک درس را از نمودار انتخاب کنید.
-                </p>
-              </div>
-            )}
+                  <p className="text-xs leading-6 text-slate-500 sm:text-sm">
+                    برای مشاهده اطلاعات، یک درس را از نمودار انتخاب کنید.
+                  </p>
+                </div>
+              )}
+            </div>
+            {/* Graph: first on mobile, second on desktop */}
+            <div
+              className="
+                order-1 h-[420px] min-h-0 min-w-0
+                sm:h-[500px]
+                xl:order-2 xl:h-full
+              "
+            >
+              <CourseGraph
+                graphData={graphData}
+                selectedCourseCode={selectedCourseCode}
+                onSelectCourse={handleSelectCourse}
+                onClearSelection={() => setSelectedCourseCode(null)}
+              />
+            </div>
 
-            {/* Keep the existing interactive 3D force graph in the large left panel. */}
-            <CourseGraph
-              graphData={graphData}
-              selectedCourseCode={selectedCourseCode}
-              onSelectCourse={setSelectedCourseCode}
-            />
           </section>
         )}
       </main>

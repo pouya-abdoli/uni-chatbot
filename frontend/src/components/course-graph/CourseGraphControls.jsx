@@ -14,7 +14,9 @@ export default function CourseGraphControls({
     const q = query.trim().toLocaleLowerCase("fa");
 
     return courses.filter((course) =>
-      `${course.title} ${course.code}`.toLocaleLowerCase("fa").includes(q),
+      `${course.title} ${course.code}`
+        .toLocaleLowerCase("fa")
+        .includes(q),
     );
   }, [courses, query]);
 
@@ -25,9 +27,9 @@ export default function CourseGraphControls({
   };
 
   return (
-    <div className="relative z-30 w-full sm:w-[350px] sm:flex-none">
-      <div className="flex h-11 items-center gap-3 rounded-2xl border border-blue-200 bg-white px-4">
-        <Search size={22} className="shrink-0 text-brand" />
+    <div className="relative z-30 w-full lg:w-[320px] lg:shrink-0">
+      <div className="flex h-10 items-center gap-2 rounded-xl border border-blue-200 bg-white px-3 sm:h-11 sm:gap-3 sm:rounded-2xl sm:px-4">
+        <Search className="size-5 shrink-0 text-brand sm:size-[22px]" />
 
         <input
           dir="rtl"
@@ -39,7 +41,9 @@ export default function CourseGraphControls({
           onFocus={() => setIsOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setIsOpen(false);
-            if (e.key === "Enter" && results[0]) chooseCourse(results[0]);
+            if (e.key === "Enter" && results[0]) {
+              chooseCourse(results[0]);
+            }
           }}
           placeholder="نام درس را جستجو کنید..."
           className="min-w-0 flex-1 bg-transparent text-sm outline-none"
@@ -65,7 +69,7 @@ export default function CourseGraphControls({
         >
           <ChevronDown
             size={19}
-            className={`transition-transform duration-200 ${
+            className={`transition-transform ${
               isOpen ? "rotate-180" : ""
             }`}
           />
@@ -81,7 +85,7 @@ export default function CourseGraphControls({
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-[320px] overflow-y-auto rounded-2xl border border-blue-100 bg-white p-1.5 shadow-xl">
+          <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-[220px] overflow-y-auto rounded-xl border border-blue-100 bg-white p-1.5 shadow-xl sm:max-h-[320px] sm:rounded-2xl">
             {results.length ? (
               results.map((course) => {
                 const code = String(course.code ?? course.id);
@@ -91,7 +95,7 @@ export default function CourseGraphControls({
                     key={code}
                     type="button"
                     onClick={() => chooseCourse(course)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-right text-sm ${
+                    className={`flex w-full items-center rounded-xl px-3 py-2.5 text-right text-sm ${
                       code === String(selectedCourseCode)
                         ? "bg-blue-50 text-blue-800"
                         : "text-navy hover:bg-blue-50"
