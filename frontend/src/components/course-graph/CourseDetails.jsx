@@ -95,8 +95,8 @@ function InfoTile({ icon: Icon, children }) {
       className="
         flex min-w-0 flex-col items-center justify-center
         gap-1 rounded-xl
-        px-1 py-1 text-center
-        sm:gap-2 sm:px-2 sm:py-4
+        px-1 text-center
+        sm:gap-2 sm:px-2
       "
     >
       <Icon
