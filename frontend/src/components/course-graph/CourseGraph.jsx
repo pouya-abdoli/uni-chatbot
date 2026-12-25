@@ -48,15 +48,17 @@ export default function CourseGraph({
     else onSelectCourse?.(null);
   }, [onClearSelection, onSelectCourse]);
 
-  /* ----------------------------- Visible data ----------------------------- */
+  /* --------------------------- Visible data --------------------------- */
 
   const visibleGraphData = useMemo(() => {
     const visibleLinks = graphData.links.filter((link) => {
       if (!selected || showAllCourses) return true;
+
       return getId(link.source) === selected || getId(link.target) === selected;
     });
 
     const visibleIds = new Set();
+
     if (selected) visibleIds.add(selected);
 
     visibleLinks.forEach((link) => {
@@ -79,17 +81,18 @@ export default function CourseGraph({
     };
   }, [graphData, selected, showAllCourses]);
 
-  const { zoomIn, zoomOut, resetView, handleEngineStop } = useGraphCamera({
+  // Camera controls without the automatic engine-stop callback.
+  const { zoomIn, zoomOut, resetView } = useGraphCamera({
     graphRef,
     graphData: visibleGraphData,
     selectedCourseCode,
   });
 
-  /* ------------------------------ Relations ------------------------------- */
+  /* --------------------------- Relations ---------------------------- */
 
-  // Relationship of every course that is directly linked to the selection.
   const relationTypesByCode = useMemo(() => {
     const relations = new Map();
+
     if (!selected) return relations;
 
     for (const link of visibleGraphData.links) {
@@ -108,7 +111,6 @@ export default function CourseGraph({
     return relations;
   }, [visibleGraphData.links, selected]);
 
-  // Neighbours of every course, used for hover focus.
   const neighborsByCode = useMemo(() => {
     const map = new Map();
 
@@ -126,9 +128,8 @@ export default function CourseGraph({
     return map;
   }, [visibleGraphData.links]);
 
-  /* ------------------------------ Appearance ------------------------------ */
+  /* --------------------------- Appearance --------------------------- */
 
-  // Hovering a course (when nothing is selected) spotlights it and its neighbours.
   const getAppearance = useCallback(
     (code) => {
       const isSelected = code === selected;
@@ -153,45 +154,51 @@ export default function CourseGraph({
 
   appearanceRef.current = getAppearance;
 
-  // Stable, so selecting or hovering never rebuilds every 3D object.
   const createNodeObject = useCallback((node) => {
     const object = createCourseNode(node);
+
     nodeObjectsRef.current.set(String(node.id), object);
+
     updateCourseNodeAppearance(object, appearanceRef.current(getCode(node)));
+
     return object;
   }, []);
 
   useEffect(() => {
-    // Labels keep a fixed pixel size, so they need the canvas height and camera FOV.
     setLabelViewport(dimensions.height, graphRef.current?.camera?.().fov ?? 50);
 
     for (const node of visibleGraphData.nodes) {
       const object = nodeObjectsRef.current.get(String(node.id));
+
       if (!object) continue;
+
       updateCourseNodeAppearance(object, getAppearance(getCode(node)));
     }
   }, [visibleGraphData, getAppearance, dimensions.height]);
 
-  // Keep label size/fade in sync with the camera distance on every frame.
   useEffect(() => {
     let frame;
 
     const tick = () => {
       const camera = graphRef.current?.camera?.();
 
-      if (camera) updateLabelScales(camera, nodeObjectsRef.current.values());
+      if (camera) {
+        updateLabelScales(camera, nodeObjectsRef.current.values());
+      }
 
       frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);
+
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  /* ------------------------------ Physics/scene --------------------------- */
+  /* ------------------------- Physics / scene ------------------------ */
 
   useEffect(() => {
     const graph = graphRef.current;
+
     if (!graph) return;
 
     graph.d3Force("charge")?.strength(-35);
@@ -199,9 +206,10 @@ export default function CourseGraph({
     graph.d3ReheatSimulation();
   }, [visibleGraphData]);
 
-  // A faint starfield gives the empty space depth.
+  // Starfield
   useEffect(() => {
     const scene = graphRef.current?.scene?.();
+
     if (!scene) return;
 
     const count = 700;
@@ -213,11 +221,14 @@ export default function CourseGraph({
       const phi = Math.acos(2 * Math.random() - 1);
 
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+
       positions[i * 3 + 2] = radius * Math.cos(phi);
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
     const material = new THREE.PointsMaterial({
@@ -230,6 +241,7 @@ export default function CourseGraph({
     });
 
     const stars = new THREE.Points(geometry, material);
+
     scene.add(stars);
 
     return () => {
@@ -239,7 +251,8 @@ export default function CourseGraph({
     };
   }, []);
 
-  // Escape clears the current selection.
+  /* --------------------------- Interaction --------------------------- */
+
   useEffect(() => {
     if (!selected) return;
 
@@ -248,10 +261,9 @@ export default function CourseGraph({
     };
 
     window.addEventListener("keydown", onKeyDown);
+
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected, clearSelection]);
-
-  /* -------------------------------- Links --------------------------------- */
 
   const isHighlightedLink = useCallback(
     (link) => {
@@ -268,7 +280,9 @@ export default function CourseGraph({
     (link) => {
       const highlighted = isHighlightedLink(link);
 
-      if (!highlighted && (selected || hoveredCode)) return DIMMED_LINK_COLOR;
+      if (!highlighted && (selected || hoveredCode)) {
+        return DIMMED_LINK_COLOR;
+      }
 
       return getRelationColor(link.type, highlighted);
     },
@@ -277,23 +291,24 @@ export default function CourseGraph({
 
   const handleNodeHover = useCallback((node) => {
     setHoveredCode(node ? getCode(node) : null);
+
     if (containerRef.current) {
       containerRef.current.style.cursor = node ? "pointer" : "default";
     }
   }, []);
 
-  /* --------------------------------- UI ----------------------------------- */
+  /* ------------------------------- UI -------------------------------- */
 
   return (
     <section
       ref={panelRef}
       className="
-    course-graph-panel relative
-    h-full min-h-0 min-w-0 overflow-hidden
-    rounded-2xl border border-[#263653]
-    shadow-[0_12px_50px_rgba(2,8,23,0.3)]
-    sm:rounded-[24px]
-  "
+        course-graph-panel relative
+        h-full min-h-0 min-w-0 overflow-hidden
+        rounded-2xl border border-[#263653]
+        shadow-[0_12px_50px_rgba(2,8,23,0.3)]
+        sm:rounded-[24px]
+      "
       style={{ background: "#050b1b" }}
     >
       <style>{`
@@ -335,7 +350,7 @@ export default function CourseGraph({
           color: #f1f5ff;
           background: rgba(8, 18, 40, 0.92);
           border: 1px solid rgba(96, 165, 250, 0.45);
-          box-shadow: 0 8px 30px rgba(2, 8, 23, 0.55);
+          box-shadow: 0 8px 30px rgba(2, 8, 23, 0.5);
           white-space: nowrap;
         }
 
@@ -381,23 +396,22 @@ export default function CourseGraph({
           onNodeHover={handleNodeHover}
           onNodeClick={(node) => onSelectCourse(getCode(node))}
           onBackgroundClick={() => selected && clearSelection()}
-          onEngineStop={handleEngineStop}
+          // Removed onEngineStop={handleEngineStop}
           enableNodeDrag
           enableNavigationControls
         />
 
-        {/* Hint */}
         {!selected && (
           <p
             dir="rtl"
             className="
-      graph-glass pointer-events-none
-      absolute bottom-14 left-1/2 z-10
-      w-max max-w-[75%] -translate-x-1/2
-      rounded-full px-3 py-1.5
-      text-center text-[10px] text-[#9fb3d9]
-      sm:bottom-20 sm:px-4 sm:text-xs
-    "
+              graph-glass pointer-events-none
+              absolute bottom-14 left-1/2 z-10
+              w-max max-w-[75%] -translate-x-1/2
+              rounded-full px-3 py-1.5
+              text-center text-[10px] text-[#9fb3d9]
+              sm:bottom-20 sm:px-4 sm:text-xs
+            "
           >
             روی یک درس کلیک کنید تا پیش‌نیازها و هم‌نیازهایش را ببینید
           </p>
