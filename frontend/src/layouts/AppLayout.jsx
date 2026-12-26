@@ -4,8 +4,8 @@ import { Menu } from "lucide-react";
 import SideNav from "../components/layout/SideNav";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
-import logo from "@/assets/logo-icon.png";
-import textLogo from "@/assets/university-text-logo.png";
+import logo from "@/assets/logo-icon.webp";
+import textLogo from "@/assets/university-text-logo.webp";
 
 const MobileHeader = () => {
   const { toggleSidebar } = useSidebar();

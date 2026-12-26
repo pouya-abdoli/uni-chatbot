@@ -3,7 +3,7 @@ import { GitFork } from "lucide-react";
 
 import { fetchCourseGraph } from "@/services/api";
 
-import prerequisitesIllustration from "@/assets/prerequisites-illustration.png";
+import prerequisitesIllustration from "@/assets/prerequisites-illustration.webp";
 
 import CourseGraph from "@/components/course-graph/CourseGraph";
 import CourseGraphControls from "@/components/course-graph/CourseGraphControls";

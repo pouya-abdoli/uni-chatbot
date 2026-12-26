@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router";
 import { BookOpenText } from "lucide-react";
 
-import courseSelectionIllustration from "@/assets/course-selection-illustration.png";
+import courseSelectionIllustration from "@/assets/course-selection-illustration.webp";
 
 import { fetchCourseDetails, fetchCourseGraph } from "@/services/api";
 import { useAsync } from "@/hooks/useAsync";

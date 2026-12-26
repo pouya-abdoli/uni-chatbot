@@ -1,6 +1,6 @@
-import logo from "@/assets/logo-icon.png";
-import textLogo from "@/assets/university-text-logo.png";
-import universityAssistant from "@/assets/university-assistant.png";
+import logo from "@/assets/logo-icon.webp";
+import textLogo from "@/assets/university-text-logo.webp";
+import universityAssistant from "@/assets/university-assistant.webp";
 
 import { Thread } from "../components/thread.aui";
 

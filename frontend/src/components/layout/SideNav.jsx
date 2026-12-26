@@ -23,7 +23,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import sketch from "@/assets/gate-sketch.png";
+import sketch from "@/assets/gate-sketch.webp";
 
 const items = [
   {
